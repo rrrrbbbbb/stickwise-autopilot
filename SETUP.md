@@ -1,4 +1,4 @@
-# Riddle Autopilot: setup guide
+# Stickwise Autopilot: setup guide
 
 Once set up, this runs by itself **once a day (16:30 UTC = 17:30 in Berlin in winter)**. Each run:
 
@@ -14,16 +14,16 @@ Everything is free. You already did most of this for *The Hidden Lesson*, so thi
 
 ## Part A · GitHub (10 min)
 
-1. Create a **new repository** called `riddle-autopilot`.
+1. Create a **new repository** called `stickwise-autopilot`.
    - **Make it Public.** Public repositories get unlimited free GitHub Actions minutes.
    - A private one shares the 2,000 free minutes per month with katha-autopilot. Each episode takes about 30–45 minutes to film, so private would run out.
    - Your passwords and tokens stay hidden either way, because GitHub never shows secrets, even in public repositories.
-2. Ask Claude to push the files, or upload the contents of the `riddle-autopilot` folder as you did for katha.
+2. Ask Claude to push the files, or upload the contents of the `stickwise-autopilot` folder as you did for katha.
 3. Go to **Settings → Actions → General → Workflow permissions**, choose **Read and write permissions**, and click **Save**.
 
 ## Part B · First test, without posting (40 min, mostly waiting)
 
-1. Go to **Actions → Riddle Autopilot → Run workflow**, tick **Only make the video, do not post**, then run it.
+1. Go to **Actions → Stickwise Autopilot → Run workflow**, tick **Only make the video, do not post**, then run it.
 2. When it finishes, scroll to **Artifacts**, download `video-…` and watch it.
 
 ## Part C · New YouTube channel (15 min)
@@ -33,7 +33,7 @@ Everything is free. You already did most of this for *The Hidden Lesson*, so thi
    - authorise `https://www.googleapis.com/auth/youtube.upload` again;
    - this time choose the **new channel** when Google asks;
    - copy the new **Refresh token**.
-3. In the riddle-autopilot repository, go to **Settings → Secrets and variables → Actions** and add:
+3. In the stickwise-autopilot repository, go to **Settings → Secrets and variables → Actions** and add:
    - `YT_CLIENT_ID`
    - `YT_CLIENT_SECRET`
    - `YT_REFRESH_TOKEN` (the new one)
@@ -58,7 +58,7 @@ Add `GEMINI_API_KEY`, the same free key you use for katha. It is only needed aft
 - **Pause:** set `"paused": true` in `config.json`.
 - **Change the posting time:** edit `post_hour_utc` and `post_minute_utc` in `config.json` and the first `cron` line in `.github/workflows/autopilot.yml`.
 - **Check an episode before it posts:** every run saves a contact sheet in `previews/`. To review a video before it posts, run the workflow with the *do not post* box ticked.
-- **More topics:** `topics.json` holds checked facts that the writer is only allowed to use. Ask Claude for "10 more researched topics for riddle-autopilot".
+- **More topics:** `topics.json` holds checked facts that the writer is only allowed to use. Ask Claude for "10 more researched topics for stickwise-autopilot".
 - **Hand-made episodes:** add `episodes/NNN-name.json`. Files are posted in name order before the writer is used. `python run.py --episode ID --dry-run` makes one locally.
 - **Widescreen YouTube copy:** set `"also_landscape": true`. This films a second 16:9 version and uploads it as a normal video, which takes about twice as long.
 

@@ -1,4 +1,4 @@
-name: Riddle Autopilot
+name: Stickwise Autopilot
 
 on:
   schedule:
@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: riddle-autopilot
+  group: stickwise-autopilot
   cancel-in-progress: false
 
 jobs:
@@ -83,7 +83,7 @@ jobs:
       - name: Remember what was posted
         if: always() && steps.gate.outputs.skip != 'true'
         run: |
-          git config user.name "riddle-autopilot"
+          git config user.name "stickwise-autopilot"
           git config user.email "autopilot@users.noreply.github.com"
           git add posted.json
           [ -f topics_used.json ] && git add topics_used.json || true

@@ -1,4 +1,4 @@
-# Riddle Autopilot · Stickwise
+# Stickwise Autopilot · Stickwise
 
 A free, fully automatic science channel. Every day it makes a ~100-second vertical documentary that solves an everyday riddle with real maths and real experiments. A stickman acts it out in hand-painted 3D miniature sets and self-drawing chalk diagrams, with British narration and a cinematic score. Each episode is posted to **YouTube Shorts** and **Instagram Reels**.
 
