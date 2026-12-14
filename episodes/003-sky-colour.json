@@ -1,0 +1,429 @@
+{
+ "id": "003-sky-colour",
+ "title": "Blue Noon, Red Sunset: the colour of the sky",
+ "voice": "bm_george",
+ "speed": 0.92,
+ "yt_title": "Why is the sky blue but sunsets red? One number explains it 🌅",
+ "caption": "Same Sun, same air, two colours. 🌅 The answer is a fourth power, and on Mars it flips.",
+ "tags": "#stickwise #science #physics #sky #sunset #light #didyouknow #shorts",
+ "sources": [
+  "Lord Rayleigh (1871), 'On the light from the sky, its polarization and colour', Philosophical Magazine",
+  "Rayleigh scattering ∝ 1/λ⁴",
+  "Relative air mass at the horizon ≈ 38 (Kasten & Young 1989)",
+  "NASA: blue sunsets photographed on Mars by the Curiosity rover (2015)"
+ ],
+ "beats": [
+  {
+   "mode": "COLD_OPEN",
+   "set": "rooftop",
+   "sky": "day",
+   "camera": "sky",
+   "cutFlash": true,
+   "vo": "Look up at noon. Blue.",
+   "actor": {
+    "action": "stand"
+   },
+   "hooks": [
+    {
+     "at": 0.1,
+     "text": "Blue."
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "rooftop",
+   "sky": "sunset",
+   "camera": "sky",
+   "cutFlash": true,
+   "vo": "Look again at sunset. Red.",
+   "actor": {
+    "action": "stand"
+   },
+   "hooks": [
+    {
+     "at": 0.1,
+     "text": "Red.",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "rooftop",
+   "sky": "night",
+   "camera": "wide",
+   "cutFlash": true,
+   "vo": "Same Sun. Same air.",
+   "actor": {
+    "action": "stand_front",
+    "poses": [
+     [
+      0,
+      "inspect_prop"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 0.6,
+      "type": "?"
+     }
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.1,
+     "text": "Same Sun."
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "vo": "In eighteen seventy-one, a British physicist found the answer hidden in a single number. The fourth power.",
+   "subtitle": "In **1871**, a British physicist found the answer hidden in a single number: **the fourth power**.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.5,
+      "point"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "number",
+    "value": "1871",
+    "caption": "Lord Rayleigh explains the sky",
+    "mark": "λ⁴"
+   }
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "min_dur": 4.6,
+   "vo": "And on Mars, the same rule makes the sunset blue.",
+   "actor": {
+    "action": "stand"
+   },
+   "diagram": {
+    "template": "title",
+    "title": "THE COLOUR OF THE SKY",
+    "subtitle": "a documentary in five chapters"
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter I",
+   "title": "White Light",
+   "stamp": "EVERY COLOUR AT ONCE",
+   "vo": "Sunlight looks white, but it's every colour mixed together. When it hits the tiny molecules of the air, some of it bounces off in every direction.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "steps",
+    "title": "WHERE THE GLOW COMES FROM",
+    "steps": [
+     "sunlight: every colour",
+     "hits air molecules",
+     "scattered every way"
+    ],
+    "result": "the sky glows"
+   }
+  },
+  {
+   "set": "rooftop",
+   "sky": "day",
+   "camera": "ots",
+   "chapter": "Chapter I",
+   "title": "White Light",
+   "stamp": "12:00 · CLEAR",
+   "vo": "That scattered light is the glow of the whole sky. But not every colour scatters equally.",
+   "actor": {
+    "action": "stand"
+   },
+   "callout": {
+    "at": 0.25,
+    "title": "Wavelength",
+    "lines": [
+     "blue ≈ 450 nm",
+     "red ≈ 700 nm",
+     "nm = billionths of a metre"
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "The Fourth Power",
+   "stamp": "RAYLEIGH'S LAW",
+   "vo": "Rayleigh showed that scattering grows as one over the wavelength to the fourth power. Blue waves are shorter, so blue scatters about six times more than red.",
+   "subtitle": "Scattering grows as **1 / wavelength⁴**. Blue waves are shorter, so blue scatters about **6× more than red**.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "point"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "formula",
+    "formula": "scattering ∝ 1 / λ⁴",
+    "lines": [
+     "λ = wavelength",
+     "blue 450 nm · red 700 nm",
+     "(700 ÷ 450)⁴ ≈ 5.9"
+    ],
+    "note": "blue scatters about 6× more than red"
+   },
+   "hooks": [
+    {
+     "at": 0.78,
+     "text": "6× more",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "The Fourth Power",
+   "stamp": "RELATIVE TO RED",
+   "vo": "So wherever you look away from the Sun, you're seeing sunlight that was bounced towards you, and most of it is blue.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "bars",
+    "title": "HOW MUCH EACH COLOUR SCATTERS",
+    "subtitle": "Rayleigh's law, relative to red",
+    "bars": [
+     {
+      "label": "red · 700 nm",
+      "value": 1,
+      "display": "1×",
+      "pose": "stand"
+     },
+     {
+      "label": "green · 530 nm",
+      "value": 3.0,
+      "display": "3×",
+      "pose": "walk"
+     },
+     {
+      "label": "blue · 450 nm",
+      "value": 5.9,
+      "display": "5.9×",
+      "pose": "run",
+      "gold": true
+     }
+    ],
+    "result": "a sky painted blue"
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter III",
+   "title": "Why Not Violet?",
+   "stamp": "EVEN SHORTER WAVES",
+   "vo": "Violet is shorter still. But sunlight contains less of it, some is absorbed high in the atmosphere, and our eyes are far more sensitive to blue.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "inspect_prop"
+     ],
+     [
+      2.5,
+      "present_diagram"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 0.5,
+      "type": "?"
+     }
+    ]
+   },
+   "diagram": {
+    "template": "steps",
+    "title": "SO WHY NOT A VIOLET SKY?",
+    "steps": [
+     "less violet in sunlight",
+     "some absorbed up high",
+     "our eyes favour blue"
+    ],
+    "result": "we see blue"
+   }
+  },
+  {
+   "mode": "CLIMAX",
+   "set": "rooftop",
+   "sky": "sunset",
+   "camera": "wide",
+   "chapter": "Chapter IV",
+   "title": "The Long Road",
+   "stamp": "18:42 · SUNSET",
+   "cutFlash": true,
+   "vo": "At sunset, the light skims the horizon and must cross far more air before it reaches you.",
+   "actor": {
+    "action": "walk_across"
+   },
+   "hooks": [
+    {
+     "at": 0.55,
+     "text": "Sunset.",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter IV",
+   "title": "The Long Road",
+   "stamp": "≈ 38× MORE AIR",
+   "vo": "Near the horizon, the path through the air can be about thirty-eight times longer. Along the way the blue is scattered out, and the reds and oranges are what's left.",
+   "subtitle": "Near the horizon the path can be about **38× longer**. The blue is scattered away; **red and orange survive**.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "compare",
+    "title": "THE PATH THROUGH THE AIR",
+    "left": {
+     "label": "Sun overhead",
+     "value": "1×",
+     "pose": "stand"
+    },
+    "right": {
+     "label": "Sun on the horizon",
+     "value": "≈ 38×",
+     "note": "more air to cross",
+     "gold": true,
+     "pose": "walk"
+    },
+    "verdict": "blue scatters away · red survives"
+   },
+   "hooks": [
+    {
+     "at": 0.75,
+     "text": "38× more air",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter V",
+   "title": "The Twist",
+   "stamp": "MARS",
+   "sting": true,
+   "vo": "Now the twist. On Mars, fine dust in the air scatters light differently. Its daytime sky looks butterscotch, and NASA's rovers have photographed its sunsets glowing blue.",
+   "subtitle": "The twist: on **Mars**, dust scatters light differently. Butterscotch days, and **blue sunsets**, photographed by NASA rovers.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.0,
+      "shock_recoil"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 1.1,
+      "type": "!",
+      "gold": true
+     }
+    ]
+   },
+   "diagram": {
+    "template": "number",
+    "value": "MARS",
+    "caption": "butterscotch days · blue sunsets",
+    "icons": [
+     {
+      "pose": "stand",
+      "label": "EARTH: RED SUNSET"
+     },
+     {
+      "pose": "stand",
+      "label": "MARS: BLUE SUNSET",
+      "gold": true
+     }
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.7,
+     "text": "Blue sunsets",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "CHAPTER_CARD",
+   "set": "void",
+   "chapter": "Epilogue",
+   "title": "Riddle Solved",
+   "stamp": "NEXT EPISODE ▸",
+   "vo": "Riddle solved. Next time: how much water does your shower really use?",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ],
+     [
+      4.0,
+      "idle"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "list",
+    "items": [
+     "short waves scatter more → blue sky",
+     "long path at sunset → red sky",
+     "on Mars, it's the other way round"
+    ],
+    "next": "how much water does your shower really use?"
+   }
+  }
+ ]
+}

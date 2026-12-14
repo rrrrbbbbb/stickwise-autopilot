@@ -1,0 +1,448 @@
+{
+ "id": "002-thunder-clock",
+ "title": "The Thunder Clock: how far away is that lightning?",
+ "voice": "bm_george",
+ "speed": 0.92,
+ "yt_title": "Count to 3 after lightning. Here's what it tells you ⚡",
+ "caption": "Flash… one, two, three… BOOM. ⚡ Those seconds are a ruler. Here's the maths, and why hearing thunder means go inside.",
+ "tags": "#stickwise #science #physics #lightning #thunder #weather #didyouknow #shorts",
+ "sources": [
+  "US National Weather Service, Lightning Science: Thunder (weather.gov/safety/lightning-science-thunder)",
+  "Speed of sound in air ≈ 343 m/s at 20 °C"
+ ],
+ "beats": [
+  {
+   "mode": "COLD_OPEN",
+   "set": "rooftop",
+   "sky": "storm",
+   "camera": "sky",
+   "cutFlash": true,
+   "rain": true,
+   "flashes": [
+    0.12
+   ],
+   "vo": "A flash. You start counting.",
+   "actor": {
+    "action": "stand"
+   },
+   "hooks": [
+    {
+     "at": 0.05,
+     "text": "Flash."
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "street",
+   "camera": "cold",
+   "cutFlash": true,
+   "rain": true,
+   "vo": "One. Two. Three.",
+   "actor": {
+    "action": "walk_across"
+   },
+   "hooks": [
+    {
+     "at": 0.05,
+     "text": "One…"
+    },
+    {
+     "at": 0.36,
+     "text": "Two…"
+    },
+    {
+     "at": 0.68,
+     "text": "Three…",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "rooftop",
+   "sky": "storm",
+   "camera": "wide",
+   "cutFlash": true,
+   "rain": true,
+   "flashes": [
+    0.3
+   ],
+   "vo": "Then the sky explodes.",
+   "actor": {
+    "action": "stand_front",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.4,
+      "shock_recoil"
+     ]
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.25,
+     "text": "BOOM.",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "vo": "Those three seconds just told you how far away the lightning struck.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.2,
+      "point"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "number",
+    "value": "3 seconds",
+    "caption": "= about 1 kilometre",
+    "icons": [
+     {
+      "pose": "stand",
+      "label": "FLASH"
+     },
+     {
+      "pose": "walk",
+      "label": "BOOM",
+      "gold": true
+     }
+    ]
+   }
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "flashes": [
+    0.05,
+    0.35
+   ],
+   "min_dur": 4.6,
+   "vo": "And the reason there's a bang at all is hotter than the surface of the Sun.",
+   "actor": {
+    "action": "stand"
+   },
+   "diagram": {
+    "template": "title",
+    "title": "THE THUNDER CLOCK",
+    "subtitle": "a documentary in four chapters"
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter I",
+   "title": "The Race",
+   "stamp": "LIGHT VS SOUND",
+   "vo": "Every lightning strike starts a race. The light reaches you almost instantly. The sound crawls along at about three hundred and forty-three metres per second.",
+   "subtitle": "Every strike starts a race. Light arrives almost instantly. Sound crawls along at about **343 metres per second**.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "compare",
+    "title": "LIGHT vs SOUND",
+    "left": {
+     "label": "light",
+     "value": "300,000 km/s",
+     "pose": "run"
+    },
+    "right": {
+     "label": "sound",
+     "value": "343 m/s",
+     "note": "about 1 km every 3 s",
+     "gold": true,
+     "pose": "walk"
+    },
+    "verdict": "light wins by almost a million times"
+   },
+   "hooks": [
+    {
+     "at": 0.72,
+     "text": "343 m/s",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "rooftop",
+   "sky": "storm",
+   "camera": "ots",
+   "chapter": "Chapter I",
+   "title": "The Race",
+   "stamp": "22:14 · STORM",
+   "rain": true,
+   "flashes": [
+    1.0
+   ],
+   "vo": "So the gap between the flash and the thunder is simply the time the sound needed to travel to you.",
+   "actor": {
+    "action": "stand"
+   },
+   "callout": {
+    "at": 0.25,
+    "title": "Speed of sound",
+    "lines": [
+     "343 m/s at 20 °C",
+     "≈ 1 km every 3 s",
+     "≈ 1 mile every 5 s"
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "The Rule",
+   "stamp": "SECONDS ÷ 3",
+   "vo": "That gives you the thunder rule. Count the seconds, divide by three, and you have the distance in kilometres. For miles, divide by five.",
+   "subtitle": "The thunder rule: count the seconds, **divide by 3** for kilometres. For miles, divide by 5.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "point"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "steps",
+    "title": "HOW FAR IS THE STORM?",
+    "steps": [
+     "see the flash",
+     "count the seconds",
+     "divide by 3"
+    ],
+    "result": "= kilometres away"
+   },
+   "hooks": [
+    {
+     "at": 0.8,
+     "text": "÷ 3",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "The Rule",
+   "stamp": "WORKED EXAMPLES",
+   "vo": "Nine seconds? Three kilometres. Fifteen seconds? Five. Thirty seconds? The storm is about ten kilometres away.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "formula",
+    "formula": "distance = seconds ÷ 3",
+    "lines": [
+     "9 s → 3 km",
+     "15 s → 5 km",
+     "30 s → 10 km"
+    ],
+    "note": "in miles: seconds ÷ 5"
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter III",
+   "title": "Hotter Than The Sun",
+   "stamp": "50,000 °F",
+   "vo": "But why is there a bang at all? The air inside a lightning channel can reach fifty thousand degrees Fahrenheit. About five times hotter than the surface of the Sun.",
+   "subtitle": "Why a bang at all? Air in a lightning channel can reach **50,000 °F**, about **5× hotter than the Sun's surface**.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      5.0,
+      "shock_recoil"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 5.1,
+      "type": "!",
+      "gold": true
+     }
+    ]
+   },
+   "diagram": {
+    "template": "bars",
+    "title": "HOW HOT IS LIGHTNING?",
+    "subtitle": "US National Weather Service",
+    "bars": [
+     {
+      "label": "Sun's surface",
+      "value": 10000,
+      "display": "≈ 10,000",
+      "unit": "°F",
+      "pose": "stand"
+     },
+     {
+      "label": "lightning channel",
+      "value": 50000,
+      "display": "50,000",
+      "unit": "°F",
+      "pose": "run",
+      "gold": true
+     }
+    ],
+    "result": "about 5× hotter"
+   },
+   "hooks": [
+    {
+     "at": 0.75,
+     "text": "5× the Sun",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "CLIMAX",
+   "set": "street",
+   "camera": "climax",
+   "chapter": "Chapter III",
+   "title": "Hotter Than The Sun",
+   "stamp": "THE SHOCK WAVE",
+   "cutFlash": true,
+   "rain": true,
+   "flashes": [
+    0.6,
+    2.3
+   ],
+   "vo": "Air heated that fast expands explosively. That shock wave, rolling outward, is the thunder.",
+   "actor": {
+    "action": "run_across"
+   },
+   "hooks": [
+    {
+     "at": 0.5,
+     "text": "Thunder.",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter IV",
+   "title": "The Warning",
+   "stamp": "10 MILES",
+   "sting": true,
+   "vo": "Here's the twist. You can usually hear thunder about ten miles away, sixteen kilometres. And lightning can strike that far from its storm.",
+   "subtitle": "The twist: thunder carries about **10 miles** (16 km), and lightning can strike that far from its storm.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      2.0,
+      "point"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "number",
+    "value": "10 miles",
+    "caption": "how far thunder carries · how far lightning can reach",
+    "icons": [
+     {
+      "pose": "stand",
+      "label": "HEAR IT"
+     },
+     {
+      "pose": "run",
+      "label": "GO INSIDE",
+      "gold": true
+     }
+    ]
+   }
+  },
+  {
+   "set": "home",
+   "camera": "wide",
+   "chapter": "Chapter IV",
+   "title": "The Warning",
+   "stamp": "WHEN THUNDER ROARS",
+   "vo": "So if you can hear thunder, you're close enough to be struck. The National Weather Service puts it simply: when thunder roars, go indoors.",
+   "subtitle": "If you can hear thunder, you're close enough to be struck. **When thunder roars, go indoors.**",
+   "actor": {
+    "action": "walk_across"
+   },
+   "hooks": [
+    {
+     "at": 0.72,
+     "text": "Go indoors",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "CHAPTER_CARD",
+   "set": "void",
+   "chapter": "Epilogue",
+   "title": "Riddle Solved",
+   "stamp": "NEXT EPISODE ▸",
+   "vo": "Riddle solved. Next time: why is the sky blue, but the sunset red?",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ],
+     [
+      4.0,
+      "idle"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "list",
+    "items": [
+     "seconds ÷ 3 = kilometres",
+     "seconds ÷ 5 = miles",
+     "hear thunder? go indoors"
+    ],
+    "next": "why is the sky blue, but the sunset red?"
+   }
+  }
+ ]
+}

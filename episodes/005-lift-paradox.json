@@ -1,0 +1,408 @@
+{
+ "id": "005-lift-paradox",
+ "title": "The Lift Paradox: why it always comes the wrong way",
+ "voice": "bm_george",
+ "speed": 0.92,
+ "yt_title": "Why the lift ALWAYS comes the wrong way (it's maths) 🛗",
+ "caption": "You press the button… and it arrives going the wrong way. 🛗 Two physicists kept score in the 1950s. Here's why.",
+ "tags": "#stickwise #maths #physics #paradox #probability #elevator #didyouknow #shorts",
+ "sources": [
+  "G. Gamow & M. Stern, Puzzle-Math (1958)",
+  "D. E. Knuth, 'The Gamow-Stern Elevator Problem', Journal of Recreational Mathematics (1969)",
+  "MathWorld: Elevator Paradox"
+ ],
+ "beats": [
+  {
+   "mode": "COLD_OPEN",
+   "set": "street",
+   "camera": "cold",
+   "cutFlash": true,
+   "vo": "You press the button. You wait.",
+   "actor": {
+    "action": "walk_across"
+   },
+   "hooks": [
+    {
+     "at": 0.1,
+     "text": "Press."
+    },
+    {
+     "at": 0.55,
+     "text": "Wait."
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "rooftop",
+   "sky": "night",
+   "camera": "wide",
+   "cutFlash": true,
+   "vo": "And it arrives going the wrong way.",
+   "actor": {
+    "action": "stand_front",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.6,
+      "shock_recoil"
+     ]
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.15,
+     "text": "Wrong way.",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "vo": "In the nineteen fifties, two physicists kept score. About five times out of six, the first lift went the wrong way.",
+   "subtitle": "In the **1950s**, two physicists kept score. About **5 times out of 6**, the first lift went the wrong way.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.5,
+      "point"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "number",
+    "value": "5 out of 6",
+    "caption": "first lifts going the wrong way",
+    "icons": [
+     {
+      "pose": "stand",
+      "label": "GAMOW"
+     },
+     {
+      "pose": "stand",
+      "label": "STERN",
+      "gold": true
+     }
+    ]
+   }
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "min_dur": 4.6,
+   "vo": "Bad luck? No. It's mathematics.",
+   "actor": {
+    "action": "stand"
+   },
+   "diagram": {
+    "template": "title",
+    "title": "THE LIFT PARADOX",
+    "subtitle": "a documentary in four chapters"
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter I",
+   "title": "The Building",
+   "stamp": "SEVEN STOREYS",
+   "vo": "George Gamow worked on the second floor of a seven-storey building. Marvin Stern worked on the sixth.",
+   "subtitle": "George **Gamow** worked on the **2nd floor** of a seven-storey building. Marvin **Stern** on the **6th**.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "compare",
+    "title": "A SEVEN-STOREY BUILDING",
+    "left": {
+     "label": "Gamow",
+     "value": "floor 2",
+     "note": "near the bottom",
+     "pose": "stand"
+    },
+    "right": {
+     "label": "Stern",
+     "value": "floor 6",
+     "note": "near the top",
+     "gold": true,
+     "pose": "stand"
+    },
+    "verdict": "they visited each other all day"
+   }
+  },
+  {
+   "set": "study",
+   "camera": "ots",
+   "chapter": "Chapter I",
+   "title": "The Building",
+   "stamp": "1950s · THE LOGBOOK",
+   "vo": "Gamow, going up, kept getting lifts that were heading down. Stern, going down, kept getting lifts that were heading up.",
+   "actor": {
+    "action": "desk",
+    "poses": [
+     [
+      0,
+      "type_at_desk"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 2.0,
+      "type": "?"
+     }
+    ]
+   },
+   "monitor": {
+    "title": "FIRST LIFT TO ARRIVE",
+    "bars": [
+     {
+      "label": "wrong way",
+      "value": 5,
+      "display": "5 / 6",
+      "gold": true
+     },
+     {
+      "label": "right way",
+      "value": 1,
+      "display": "1 / 6"
+     }
+    ],
+    "badge": "5/6"
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "Where The Lift Lives",
+   "stamp": "SEEN FROM FLOOR 2",
+   "vo": "From the second floor, there's one floor below you and five above. A lift spends most of its time in the bigger part of the building.",
+   "subtitle": "From floor 2: **one floor below, five above**. The lift spends most of its time in the bigger part.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "point"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "bars",
+    "title": "WHERE THE LIFT SPENDS ITS TIME",
+    "subtitle": "seen from the 2nd floor",
+    "bars": [
+     {
+      "label": "floors below you",
+      "value": 1,
+      "display": "1",
+      "unit": "floor",
+      "pose": "stand"
+     },
+     {
+      "label": "floors above you",
+      "value": 5,
+      "display": "5",
+      "unit": "floors",
+      "pose": "walk",
+      "gold": true
+     }
+    ],
+    "result": "so it usually comes from above"
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "Where The Lift Lives",
+   "stamp": "ABOUT 5 / 6",
+   "vo": "So when you arrive, the lift is most likely somewhere above you, and the first time it passes your floor, it's on its way down.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "formula",
+    "formula": "chance it's coming down ≈ 5 / 6",
+    "lines": [
+     "5 floors above ÷ 6 floors of travel",
+     "the lift is usually above you"
+    ],
+    "note": "so the first lift is usually going down"
+   },
+   "hooks": [
+    {
+     "at": 0.75,
+     "text": "5 / 6",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "rooftop",
+   "sky": "night",
+   "camera": "ots",
+   "chapter": "Chapter III",
+   "title": "The Fair Count",
+   "stamp": "NEAR THE TOP",
+   "vo": "Stern, near the top, saw the mirror image. Most of the building was below him, so the lift usually arrived on its way up.",
+   "actor": {
+    "action": "stand"
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter III",
+   "title": "The Fair Count",
+   "stamp": "ALL DAY LONG",
+   "vo": "Yet over a whole day, lifts pass your floor going up and going down equally often. Only the first one you see is biased.",
+   "subtitle": "Over a whole day, lifts go up and down **equally often**. Only **the first one you see** is biased.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "compare",
+    "title": "WHICH LIFTS YOU COUNT",
+    "left": {
+     "label": "the first lift you see",
+     "value": "5/6 wrong",
+     "pose": "stand"
+    },
+    "right": {
+     "label": "every lift, all day",
+     "value": "50 / 50",
+     "note": "up and down equally",
+     "gold": true,
+     "pose": "walk"
+    },
+    "verdict": "the lift isn't biased. your timing is."
+   }
+  },
+  {
+   "mode": "CLIMAX",
+   "set": "street",
+   "camera": "climax",
+   "chapter": "Chapter III",
+   "title": "The Fair Count",
+   "stamp": "IT'S GEOMETRY",
+   "cutFlash": true,
+   "vo": "It's not bad luck. It's simply where you're standing.",
+   "actor": {
+    "action": "run_across"
+   },
+   "hooks": [
+    {
+     "at": 0.5,
+     "text": "Not bad luck.",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter IV",
+   "title": "The Twist",
+   "stamp": "KNUTH · 1969",
+   "sting": true,
+   "vo": "The twist: in nineteen sixty-nine, the computer scientist Donald Knuth showed that Gamow and Stern's maths for buildings with many lifts was wrong. With more lifts, the effect gets weaker.",
+   "subtitle": "The twist: in **1969**, Donald **Knuth** showed Gamow and Stern's maths for many lifts was **wrong**. More lifts, weaker effect.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.2,
+      "shock_recoil"
+     ],
+     [
+      3.2,
+      "present_diagram"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 1.3,
+      "type": "!",
+      "gold": true
+     }
+    ]
+   },
+   "diagram": {
+    "template": "number",
+    "value": "1969",
+    "caption": "Donald Knuth re-checks the maths",
+    "icons": [
+     {
+      "pose": "stand",
+      "label": "ONE LIFT: STRONG"
+     },
+     {
+      "pose": "walk",
+      "label": "MANY LIFTS: WEAKER",
+      "gold": true
+     }
+    ]
+   }
+  },
+  {
+   "mode": "CHAPTER_CARD",
+   "set": "void",
+   "chapter": "Epilogue",
+   "title": "Riddle Solved",
+   "stamp": "NEXT EPISODE ▸",
+   "vo": "Riddle solved. Next time: why can't a raindrop fall faster than about nine metres per second?",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ],
+     [
+      4.0,
+      "idle"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "list",
+    "items": [
+     "low floor: first lift usually going down",
+     "high floor: usually going up",
+     "more lifts → closer to 50/50"
+    ],
+    "next": "why can't a raindrop fall faster than ~9 m/s?"
+   }
+  }
+ ]
+}

@@ -1,0 +1,392 @@
+{
+ "id": "004-shower-clock",
+ "title": "The Shower Clock: when does a shower beat a bath?",
+ "voice": "bm_george",
+ "speed": 0.92,
+ "yt_title": "Shower or bath? The tipping point is closer than you think 🚿",
+ "caption": "Showers always win… right? 🚿 There's a tipping point, and you can find yours with a bucket and 12 seconds.",
+ "tags": "#stickwise #science #maths #water #energy #lifehack #didyouknow #shorts",
+ "sources": [
+  "Geberit: showers use about 10-12 L/min on average; water-saving heads 6-9 L/min",
+  "Typical full bath ≈ 80-100 L (figures vary by tub)",
+  "Heating water: 4.186 kJ per kg per °C"
+ ],
+ "beats": [
+  {
+   "mode": "COLD_OPEN",
+   "set": "home",
+   "camera": "shower",
+   "cutFlash": true,
+   "rain": {
+    "zone": "shower"
+   },
+   "vo": "Every morning, the same quiet question.",
+   "actor": {
+    "action": "shower"
+   },
+   "hooks": [
+    {
+     "at": 0.1,
+     "text": "Shower?"
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "home",
+   "camera": "wide",
+   "cutFlash": true,
+   "vo": "Shower, or bath?",
+   "actor": {
+    "action": "walk_across"
+   },
+   "hooks": [
+    {
+     "at": 0.1,
+     "text": "Or bath?",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "vo": "Most people think the shower always wins. But there's a tipping point, and it's closer than you think.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      2.0,
+      "point"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "number",
+    "value": "10 minutes",
+    "caption": "the tipping point for many showers",
+    "mark": "?"
+   }
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "min_dur": 4.6,
+   "vo": "It's hidden in one number on your shower head.",
+   "actor": {
+    "action": "stand"
+   },
+   "diagram": {
+    "template": "title",
+    "title": "THE SHOWER CLOCK",
+    "subtitle": "a documentary in four chapters"
+   }
+  },
+  {
+   "set": "home",
+   "camera": "shower",
+   "chapter": "Chapter I",
+   "title": "The Flow",
+   "stamp": "07:10 · MONDAY",
+   "rain": {
+    "zone": "shower"
+   },
+   "vo": "A shower is really just a tap with a timer. What matters is how many litres pour out every minute.",
+   "actor": {
+    "action": "shower",
+    "poses": [
+     [
+      0,
+      "inspect_prop"
+     ]
+    ]
+   },
+   "callout": {
+    "at": 0.2,
+    "title": "Flow rate",
+    "lines": [
+     "water-saving: 6–9 L/min",
+     "average: 10–12 L/min",
+     "power shower: up to ~20 L/min"
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter I",
+   "title": "The Flow",
+   "stamp": "MEASURE YOURS",
+   "vo": "You can measure yours. Hold a bucket under it for twelve seconds, then multiply the litres by five.",
+   "subtitle": "Measure yours: a bucket for **12 seconds**, then **litres × 5** = litres per minute.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "steps",
+    "title": "MEASURE YOUR SHOWER",
+    "steps": [
+     "bucket under the head",
+     "wait 12 seconds",
+     "litres × 5"
+    ],
+    "result": "= litres per minute"
+   },
+   "hooks": [
+    {
+     "at": 0.75,
+     "text": "× 5",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "The Bath",
+   "stamp": "80–100 LITRES",
+   "vo": "A full bath uses roughly eighty to a hundred litres. At ten litres a minute, a five-minute shower uses fifty. Ten minutes, and you've matched the bath.",
+   "subtitle": "A full bath: roughly **80–100 L**. At 10 L/min, 5 minutes uses 50 L. **10 minutes matches the bath.**",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "bars",
+    "title": "WATER USED",
+    "subtitle": "at 10 litres per minute",
+    "bars": [
+     {
+      "label": "5-minute shower",
+      "value": 50,
+      "unit": "L",
+      "pose": "stand"
+     },
+     {
+      "label": "10-minute shower",
+      "value": 100,
+      "unit": "L",
+      "pose": "walk"
+     },
+     {
+      "label": "full bath",
+      "value": 90,
+      "display": "80–100",
+      "unit": "L",
+      "pose": "run",
+      "gold": true
+     }
+    ],
+    "result": "10 minutes ≈ one bath"
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "The Bath",
+   "stamp": "BATH ÷ FLOW",
+   "vo": "So your tipping point is simply the bath divided by your flow. With a power shower at twenty litres a minute, it arrives after just five minutes.",
+   "subtitle": "Tipping point = **bath ÷ flow**. A 20 L/min power shower hits it after **just 5 minutes**.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "point"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "formula",
+    "formula": "tipping point = bath ÷ flow",
+    "lines": [
+     "100 L ÷ 10 L/min = 10 min",
+     "100 L ÷ 7.5 L/min ≈ 13 min",
+     "100 L ÷ 20 L/min = 5 min"
+    ],
+    "note": "the faster the flow, the sooner the bath wins"
+   },
+   "hooks": [
+    {
+     "at": 0.8,
+     "text": "5 minutes",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "camera": "kitchen",
+   "chapter": "Chapter III",
+   "title": "Hidden Energy",
+   "stamp": "THE HOT WATER BILL",
+   "vo": "And it isn't just water. Almost all of it is heated, and heating water takes a surprising amount of energy.",
+   "actor": {
+    "action": "kitchen"
+   },
+   "callout": {
+    "at": 0.3,
+    "title": "Heating water",
+    "lines": [
+     "4.2 kJ per litre per °C",
+     "10 °C → 38 °C = 28 °C rise"
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter III",
+   "title": "Hidden Energy",
+   "stamp": "≈ 3.3 kWh",
+   "vo": "Warming a hundred litres by twenty-eight degrees takes about three point three kilowatt hours. That's like boiling a full kettle more than twenty times.",
+   "subtitle": "Warming 100 L by 28 °C takes about **3.3 kWh**, like boiling a full kettle **more than 20 times**.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      3.0,
+      "shock_recoil"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 3.1,
+      "type": "!",
+      "gold": true
+     }
+    ]
+   },
+   "diagram": {
+    "template": "compare",
+    "title": "ONE LONG SHOWER vs THE KETTLE",
+    "left": {
+     "label": "100 L shower",
+     "value": "≈ 3.3 kWh",
+     "pose": "stand"
+    },
+    "right": {
+     "label": "full 1.5 L kettle",
+     "value": "≈ 0.15 kWh",
+     "note": "boiled from 15 °C",
+     "gold": true,
+     "pose": "walk"
+    },
+    "verdict": "one long shower ≈ 20+ kettles"
+   },
+   "hooks": [
+    {
+     "at": 0.8,
+     "text": "20+ kettles",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "CLIMAX",
+   "set": "home",
+   "camera": "shower",
+   "chapter": "Chapter III",
+   "title": "Hidden Energy",
+   "stamp": "THE CLOCK IS TICKING",
+   "cutFlash": true,
+   "rain": {
+    "zone": "shower"
+   },
+   "vo": "So the real answer isn't shower or bath. It's the clock.",
+   "actor": {
+    "action": "shower",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.4,
+      "point"
+     ]
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.45,
+     "text": "It's the clock.",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "camera": "wide",
+   "chapter": "Chapter IV",
+   "title": "The Twist",
+   "stamp": "6–9 L/MIN",
+   "sting": true,
+   "vo": "The twist: a water-saving shower head cuts the flow to about six to nine litres a minute. So you can shower longer, and still use less.",
+   "subtitle": "The twist: a water-saving head cuts the flow to about **6–9 L/min**. Shower longer, and **still use less**.",
+   "actor": {
+    "action": "walk_across"
+   },
+   "hooks": [
+    {
+     "at": 0.7,
+     "text": "Longer & less",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "CHAPTER_CARD",
+   "set": "void",
+   "chapter": "Epilogue",
+   "title": "Riddle Solved",
+   "stamp": "NEXT EPISODE ▸",
+   "vo": "Riddle solved. Next time: why does the lift always come the wrong way?",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ],
+     [
+      4.0,
+      "idle"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "list",
+    "items": [
+     "tipping point = bath ÷ flow",
+     "10 L/min → about 10 minutes",
+     "water-saving head → more minutes"
+    ],
+    "next": "why does the lift always come the wrong way?"
+   }
+  }
+ ]
+}

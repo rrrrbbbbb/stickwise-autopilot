@@ -1,0 +1,1959 @@
+{
+ "id": "001-rain-riddle",
+ "title": "The Rain Riddle: walk or run?",
+ "voice": "bm_george",
+ "speed": 0.92,
+ "yt_title": "Should you WALK or RUN in the rain? The maths is surprising 🌧️",
+ "caption": "Walk or run in the rain? 🌧️ Two scientists tested it in 1997, and the maths has a twist.",
+ "tags": "#stickwise #science #physics #maths #rain #didyouknow #documentary #shorts",
+ "sources": [
+  "Peterson & Wallis (1997), field test at the US National Climatic Data Center (NOAA)",
+  "Relative velocity: tan θ = v_you / v_rain"
+ ],
+ "beats": [
+  {
+   "mode": "COLD_OPEN",
+   "set": "street",
+   "min_dur": 4.1,
+   "vo": "One storm. One hundred metres. One question.",
+   "subtitle": "One storm. One hundred metres. One question.",
+   "camera": {
+    "type": "ISOMETRIC_PUSH",
+    "from": {
+     "p": [
+      -0.5,
+      5.2,
+      14
+     ],
+     "t": [
+      -2,
+      1,
+      0
+     ],
+     "fov": 40
+    },
+    "to": {
+     "p": [
+      -0.4,
+      2.2,
+      6.4
+     ],
+     "t": [
+      -1.2,
+      1.1,
+      0.6
+     ],
+     "fov": 31
+    },
+    "track": 0.45
+   },
+   "actor": {
+    "path": {
+     "from": [
+      -6.5,
+      1
+     ],
+     "to": [
+      -0.6,
+      0.9
+     ],
+     "t0": 0,
+     "t1": 4.1
+    },
+    "poses": [
+     [
+      0,
+      "run"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 0.5,
+      "type": "dots",
+      "dur": 3.4,
+      "anchor": "back"
+     }
+    ]
+   },
+   "rain": {
+    "vx": 0,
+    "count": 2200
+   },
+   "flashes": [
+    0.12,
+    2.5
+   ],
+   "hooks": [
+    {
+     "t": 0.15,
+     "text": "One storm.",
+     "dur": 1.15
+    },
+    {
+     "t": 1.3,
+     "text": "100 metres.",
+     "dur": 1.25
+    },
+    {
+     "t": 2.6,
+     "text": "One question.",
+     "dur": 1.5,
+     "gold": true
+    }
+   ],
+   "cutFlash": true
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "street",
+   "min_dur": 2.2,
+   "vo": "Do you walk...",
+   "subtitle": "Do you walk…",
+   "camera": {
+    "type": "MACRO_PROP",
+    "from": {
+     "p": [
+      3.6,
+      0.95,
+      4.8
+     ],
+     "t": [
+      1,
+      1.55,
+      0.8
+     ],
+     "fov": 28
+    },
+    "to": {
+     "p": [
+      2.9,
+      1,
+      4.4
+     ],
+     "t": [
+      1.1,
+      1.6,
+      0.8
+     ],
+     "fov": 26
+    }
+   },
+   "actor": {
+    "pos": [
+     1,
+     0.8
+    ],
+    "yaw_deg": 90,
+    "poses": [
+     [
+      0,
+      "walk"
+     ]
+    ],
+    "prop": "umbrella",
+    "tilt_deg": 9.46
+   },
+   "rain": {
+    "vx": -1.5,
+    "count": 2000
+   },
+   "hooks": [
+    {
+     "t": 0.1,
+     "text": "Walk?",
+     "dur": 2.1
+    }
+   ],
+   "cutFlash": true
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "pier",
+   "min_dur": 2.2,
+   "vo": "or do you run?",
+   "subtitle": "…or do you run?",
+   "camera": {
+    "type": "MACRO_PROP",
+    "from": {
+     "p": [
+      -2.2,
+      1.4,
+      5.2
+     ],
+     "t": [
+      -1,
+      1.5,
+      0
+     ],
+     "fov": 30
+    },
+    "to": {
+     "p": [
+      1.6,
+      1.4,
+      5
+     ],
+     "t": [
+      2.4,
+      1.5,
+      0
+     ],
+     "fov": 27
+    },
+    "track": 0.5
+   },
+   "actor": {
+    "path": {
+     "from": [
+      -3.4,
+      0
+     ],
+     "to": [
+      2.4,
+      0
+     ],
+     "t0": 0,
+     "t1": 2.2
+    },
+    "poses": [
+     [
+      0,
+      "run"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 0.3,
+      "type": "(((",
+      "dur": 1.9,
+      "anchor": "back"
+     }
+    ]
+   },
+   "rain": {
+    "vx": 0,
+    "count": 1900
+   },
+   "hooks": [
+    {
+     "t": 0.1,
+     "text": "Or run?",
+     "dur": 2.1,
+     "gold": true
+    }
+   ],
+   "cutFlash": true
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "min_dur": 7.2,
+   "vo": "In nineteen ninety-seven, two scientists stepped into the rain to find out. One walked. One ran.",
+   "subtitle": "In **1997**, two scientists stepped into the rain to find out. One walked. One ran.",
+   "camera": {
+    "type": "VOID_DIAGRAM",
+    "from": {
+     "p": [
+      0,
+      1.75,
+      9.8
+     ],
+     "t": [
+      0,
+      1.55,
+      0
+     ],
+     "fov": 32
+    },
+    "to": {
+     "p": [
+      0.2,
+      1.7,
+      9
+     ],
+     "t": [
+      0.2,
+      1.55,
+      0
+     ],
+     "fov": 31
+    }
+   },
+   "actor": {
+    "pos": [
+     -2.9,
+     0.3
+    ],
+    "yaw_deg": 22.92,
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.2,
+      "point"
+     ],
+     [
+      6.2,
+      "shock_recoil"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 6.3,
+      "type": "?",
+      "dur": 0.9,
+      "anchor": "head",
+      "gold": true
+     }
+    ]
+   },
+   "diagram": [
+    {
+     "type": "text",
+     "text": "1997",
+     "x": 1024,
+     "y": 300,
+     "size": 240,
+     "color": "#e0a943",
+     "align": "center",
+     "t0": 0.25,
+     "dur": 0.7
+    },
+    {
+     "type": "text",
+     "text": "two scientists  ·  100 metres  ·  real rain",
+     "x": 1024,
+     "y": 430,
+     "size": 64,
+     "align": "center",
+     "t0": 1.3,
+     "dur": 1.2
+    },
+    {
+     "type": "stick",
+     "x": 700,
+     "y": 880,
+     "pose": "walk",
+     "t0": 4.1,
+     "dur": 0.6
+    },
+    {
+     "type": "text",
+     "text": "WALKED",
+     "x": 700,
+     "y": 980,
+     "size": 70,
+     "align": "center",
+     "t0": 4.4,
+     "dur": 0.4
+    },
+    {
+     "type": "stick",
+     "x": 1350,
+     "y": 880,
+     "pose": "run",
+     "t0": 5.4,
+     "dur": 0.6
+    },
+    {
+     "type": "text",
+     "text": "RAN",
+     "x": 1350,
+     "y": 980,
+     "size": 70,
+     "color": "#e0a943",
+     "align": "center",
+     "t0": 5.7,
+     "dur": 0.3
+    },
+    {
+     "type": "text",
+     "text": "?",
+     "x": 1024,
+     "y": 820,
+     "size": 200,
+     "color": "#e0a943",
+     "align": "center",
+     "t0": 6.3,
+     "dur": 0.3
+    }
+   ],
+   "cutFlash": true
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "min_dur": 4.6,
+   "vo": "What they discovered comes down to a single angle.",
+   "subtitle": "What they discovered comes down to **a single angle**.",
+   "camera": {
+    "type": "VOID_DIAGRAM",
+    "from": {
+     "p": [
+      0,
+      1.75,
+      10.4
+     ],
+     "t": [
+      0,
+      1.6,
+      0
+     ],
+     "fov": 32
+    },
+    "to": {
+     "p": [
+      0.1,
+      1.75,
+      9.4
+     ],
+     "t": [
+      0.1,
+      1.6,
+      0
+     ],
+     "fov": 32
+    }
+   },
+   "actor": {
+    "pos": [
+     -2.9,
+     0.3
+    ],
+    "yaw_deg": 14.32,
+    "poses": [
+     [
+      0,
+      "idle"
+     ]
+    ]
+   },
+   "diagram": [
+    {
+     "type": "text",
+     "text": "THE RAIN RIDDLE",
+     "x": 1024,
+     "y": 470,
+     "size": 205,
+     "color": "#e0a943",
+     "align": "center",
+     "t0": 0.15,
+     "dur": 0.9
+    },
+    {
+     "type": "line",
+     "a": [
+      330,
+      525
+     ],
+     "b": [
+      1718,
+      525
+     ],
+     "color": "#e0a943",
+     "width": 8,
+     "t0": 0.9,
+     "dur": 0.6
+    },
+    {
+     "type": "text",
+     "text": "a documentary in five chapters",
+     "x": 1024,
+     "y": 650,
+     "size": 70,
+     "align": "center",
+     "t0": 1.5,
+     "dur": 1
+    },
+    {
+     "type": "arc",
+     "cx": 1024,
+     "cy": 860,
+     "r": 90,
+     "a0": 1.5707963267948966,
+     "a1": 2.0778948311872334,
+     "color": "#e0a943",
+     "t0": 2.6,
+     "dur": 0.6
+    },
+    {
+     "type": "line",
+     "a": [
+      1024,
+      860
+     ],
+     "b": [
+      1024,
+      1010
+     ],
+     "width": 6,
+     "t0": 2.4,
+     "dur": 0.3
+    },
+    {
+     "type": "line",
+     "a": [
+      1024,
+      860
+     ],
+     "b": [
+      940,
+      1010
+     ],
+     "color": "#e0a943",
+     "width": 6,
+     "t0": 2.6,
+     "dur": 0.4
+    },
+    {
+     "type": "text",
+     "text": "θ",
+     "x": 954,
+     "y": 870,
+     "size": 64,
+     "color": "#e0a943",
+     "align": "center",
+     "t0": 3,
+     "dur": 0.3
+    }
+   ],
+   "flashes": [
+    0.05,
+    0.35
+   ],
+   "cutFlash": true
+  },
+  {
+   "mode": "DIORAMA_3D",
+   "set": "street",
+   "min_dur": 6,
+   "vo": "It's a choice we make without thinking. But rain is stranger than it looks.",
+   "subtitle": "It’s a choice we make without thinking. But rain is **stranger than it looks**.",
+   "chapter": "Chapter I",
+   "title": "The Question",
+   "stamp": "22:49 · HEAVY RAIN",
+   "camera": {
+    "type": "ISOMETRIC_PUSH",
+    "from": {
+     "p": [
+      9,
+      7.5,
+      11
+     ],
+     "t": [
+      -1,
+      1,
+      0
+     ],
+     "fov": 36
+    },
+    "to": {
+     "p": [
+      6.3,
+      5.2,
+      8.2
+     ],
+     "t": [
+      -1,
+      1,
+      0.4
+     ],
+     "fov": 34
+    },
+    "track": 0.3
+   },
+   "actor": {
+    "path": {
+     "from": [
+      -6.5,
+      0.8
+     ],
+     "to": [
+      -0.6,
+      0.8
+     ],
+     "t0": 0,
+     "t1": 4.4
+    },
+    "poses": [
+     [
+      0,
+      "walk"
+     ],
+     [
+      4.4,
+      "inspect_prop"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 4.5,
+      "type": "?",
+      "dur": 1.4,
+      "anchor": "head"
+     }
+    ]
+   },
+   "rain": {
+    "vx": 0,
+    "count": 2000
+   }
+  },
+  {
+   "mode": "VOID_DIAGRAM",
+   "set": "void",
+   "min_dur": 6.6,
+   "vo": "Stand still, and the drops fall straight down. About nine metres, every second.",
+   "subtitle": "Stand still, and the drops fall straight down. About **9 metres, every second**.",
+   "chapter": "Chapter II",
+   "title": "The Angle of Rain",
+   "stamp": "STANDING STILL",
+   "camera": {
+    "type": "VOID_DIAGRAM",
+    "from": {
+     "p": [
+      0,
+      1.75,
+      9.5
+     ],
+     "t": [
+      0,
+      1.55,
+      0
+     ],
+     "fov": 32
+    }
+   },
+   "actor": {
+    "pos": [
+     -2.9,
+     0.3
+    ],
+    "yaw_deg": 25.78,
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.6,
+      "point"
+     ]
+    ]
+   },
+   "diagram": [
+    {
+     "type": "rain",
+     "x": 140,
+     "y": 60,
+     "w": 860,
+     "h": 780,
+     "angle": 0,
+     "count": 60,
+     "speed": 650,
+     "t0": 0.1,
+     "dur": 1.2
+    },
+    {
+     "type": "stick",
+     "x": 570,
+     "y": 900,
+     "t0": 0.6,
+     "dur": 0.6
+    },
+    {
+     "type": "line",
+     "a": [
+      1250,
+      170
+     ],
+     "b": [
+      1250,
+      760
+     ],
+     "arrow": true,
+     "color": "#e0a943",
+     "width": 9,
+     "t0": 2.4,
+     "dur": 0.8
+    },
+    {
+     "type": "text",
+     "text": "rain ≈ 9 m/s",
+     "x": 1310,
+     "y": 490,
+     "size": 86,
+     "color": "#e0a943",
+     "t0": 3.2,
+     "dur": 0.7
+    },
+    {
+     "type": "text",
+     "text": "standing still → straight down",
+     "x": 1180,
+     "y": 960,
+     "size": 62,
+     "t0": 4.2,
+     "dur": 0.9
+    }
+   ],
+   "hooks": [
+    {
+     "t": 3.6,
+     "text": "9 m/s",
+     "dur": 2.4,
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "VOID_DIAGRAM",
+   "set": "void",
+   "min_dur": 6.7,
+   "vo": "Start walking, and from your point of view, the rain tilts. It's coming for your face.",
+   "subtitle": "Start walking, and from your point of view, the rain tilts. **It’s coming for your face.**",
+   "chapter": "Chapter II",
+   "title": "The Angle of Rain",
+   "stamp": "WALKING · 1.5 M/S",
+   "camera": {
+    "type": "VOID_DIAGRAM",
+    "from": {
+     "p": [
+      0,
+      1.75,
+      9.5
+     ],
+     "t": [
+      0,
+      1.55,
+      0
+     ],
+     "fov": 32
+    },
+    "transition": "pan"
+   },
+   "transition": "pan",
+   "actor": {
+    "pos": [
+     -2.9,
+     0.3
+    ],
+    "yaw_deg": 90,
+    "poses": [
+     [
+      0,
+      "walk"
+     ]
+    ]
+   },
+   "diagram": [
+    {
+     "type": "rain",
+     "x": 140,
+     "y": 60,
+     "w": 760,
+     "h": 780,
+     "angle": 0.16514867741462683,
+     "count": 60,
+     "speed": 650,
+     "t0": 0.1,
+     "dur": 1
+    },
+    {
+     "type": "stick",
+     "x": 520,
+     "y": 900,
+     "pose": "walk",
+     "t0": 0.4,
+     "dur": 0.6
+    },
+    {
+     "type": "line",
+     "a": [
+      1400,
+      170
+     ],
+     "b": [
+      1400,
+      770
+     ],
+     "width": 8,
+     "t0": 1.2,
+     "dur": 0.6
+    },
+    {
+     "type": "text",
+     "text": "9 m/s",
+     "x": 1440,
+     "y": 480,
+     "size": 72,
+     "t0": 1.6,
+     "dur": 0.4
+    },
+    {
+     "type": "line",
+     "a": [
+      1400,
+      770
+     ],
+     "b": [
+      1300,
+      770
+     ],
+     "color": "#e0a943",
+     "width": 9,
+     "t0": 2,
+     "dur": 0.4
+    },
+    {
+     "type": "text",
+     "text": "1.5 m/s (you)",
+     "x": 1350,
+     "y": 850,
+     "size": 60,
+     "color": "#e0a943",
+     "align": "center",
+     "t0": 2.3,
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "a": [
+      1400,
+      170
+     ],
+     "b": [
+      1300,
+      770
+     ],
+     "color": "#e0a943",
+     "width": 7,
+     "dash": [
+      22,
+      16
+     ],
+     "t0": 2.8,
+     "dur": 0.6
+    },
+    {
+     "type": "arc",
+     "cx": 1400,
+     "cy": 170,
+     "r": 130,
+     "a0": 1.5707963267948966,
+     "a1": 1.7359450042095235,
+     "color": "#e0a943",
+     "t0": 3.3,
+     "dur": 0.4
+    },
+    {
+     "type": "text",
+     "text": "θ",
+     "x": 1330,
+     "y": 360,
+     "size": 70,
+     "color": "#e0a943",
+     "align": "center",
+     "t0": 3.5,
+     "dur": 0.3
+    },
+    {
+     "type": "text",
+     "text": "θ = atan(1.5 / 9) ≈ 9.5°",
+     "x": 1144,
+     "y": 980,
+     "size": 74,
+     "color": "#e0a943",
+     "align": "center",
+     "t0": 4,
+     "dur": 1
+    }
+   ]
+  },
+  {
+   "mode": "VOID_DIAGRAM",
+   "set": "void",
+   "min_dur": 6.8,
+   "vo": "Run, and it leans to twenty-nine degrees. The faster you move, the harder it slants.",
+   "subtitle": "Run, and it leans to **29°**. The faster you move, the harder it slants.",
+   "chapter": "Chapter II",
+   "title": "The Angle of Rain",
+   "stamp": "RUNNING · 5 M/S",
+   "camera": {
+    "type": "VOID_DIAGRAM",
+    "from": {
+     "p": [
+      0,
+      1.75,
+      9.5
+     ],
+     "t": [
+      0,
+      1.55,
+      0
+     ],
+     "fov": 32
+    },
+    "to": {
+     "p": [
+      0.35,
+      1.7,
+      9.1
+     ],
+     "t": [
+      0.25,
+      1.55,
+      0
+     ],
+     "fov": 32
+    },
+    "transition": "pan"
+   },
+   "transition": "pan",
+   "actor": {
+    "pos": [
+     -2.9,
+     0.3
+    ],
+    "yaw_deg": 90,
+    "poses": [
+     [
+      0,
+      "run"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 0.8,
+      "type": "(((",
+      "dur": 5.5,
+      "anchor": "back"
+     }
+    ]
+   },
+   "diagram": [
+    {
+     "type": "rain",
+     "x": 120,
+     "y": 60,
+     "w": 720,
+     "h": 780,
+     "angle": 0.507098504392337,
+     "count": 64,
+     "speed": 750,
+     "t0": 0.1,
+     "dur": 1
+    },
+    {
+     "type": "stick",
+     "x": 470,
+     "y": 900,
+     "pose": "run",
+     "t0": 0.4,
+     "dur": 0.6
+    },
+    {
+     "type": "line",
+     "a": [
+      1560,
+      160
+     ],
+     "b": [
+      1560,
+      760
+     ],
+     "width": 8,
+     "t0": 1,
+     "dur": 0.5
+    },
+    {
+     "type": "text",
+     "text": "9",
+     "x": 1600,
+     "y": 480,
+     "size": 80,
+     "t0": 1.3,
+     "dur": 0.3
+    },
+    {
+     "type": "line",
+     "a": [
+      1560,
+      760
+     ],
+     "b": [
+      1227,
+      760
+     ],
+     "color": "#e0a943",
+     "width": 9,
+     "t0": 1.6,
+     "dur": 0.5
+    },
+    {
+     "type": "text",
+     "text": "5 (you)",
+     "x": 1393,
+     "y": 845,
+     "size": 64,
+     "color": "#e0a943",
+     "align": "center",
+     "t0": 1.9,
+     "dur": 0.4
+    },
+    {
+     "type": "line",
+     "a": [
+      1560,
+      160
+     ],
+     "b": [
+      1227,
+      760
+     ],
+     "color": "#e0a943",
+     "width": 7,
+     "dash": [
+      22,
+      16
+     ],
+     "t0": 2.2,
+     "dur": 0.6
+    },
+    {
+     "type": "arc",
+     "cx": 1560,
+     "cy": 160,
+     "r": 140,
+     "a0": 1.5707963267948966,
+     "a1": 2.0774702027626493,
+     "color": "#e0a943",
+     "t0": 2.7,
+     "dur": 0.4
+    },
+    {
+     "type": "text",
+     "text": "θ ≈ 29°",
+     "x": 1480,
+     "y": 400,
+     "size": 64,
+     "color": "#e0a943",
+     "align": "center",
+     "t0": 2.9,
+     "dur": 0.4
+    },
+    {
+     "type": "text",
+     "text": "tan θ = your speed ÷ rain speed",
+     "id": "eq",
+     "x": 1174,
+     "y": 975,
+     "size": 72,
+     "align": "center",
+     "t0": 3.6,
+     "dur": 1
+    },
+    {
+     "type": "box",
+     "around": "eq",
+     "color": "#e0a943",
+     "t0": 4.6,
+     "dur": 0.6
+    }
+   ],
+   "hooks": [
+    {
+     "t": 2.2,
+     "text": "29°",
+     "dur": 2.6,
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "MACRO_PROP",
+   "set": "street",
+   "min_dur": 5.9,
+   "vo": "That's why runners tilt their umbrellas forward... by exactly that angle.",
+   "subtitle": "That’s why runners tilt their umbrellas forward… **by exactly that angle**.",
+   "chapter": "Chapter II",
+   "title": "The Tilted Umbrella",
+   "stamp": "θ = 29.1°",
+   "camera": {
+    "type": "MACRO_PROP",
+    "from": {
+     "p": [
+      4.2,
+      0.85,
+      5
+     ],
+     "t": [
+      1,
+      1.55,
+      0.8
+     ],
+     "fov": 28
+    },
+    "to": {
+     "p": [
+      2.6,
+      0.95,
+      5.4
+     ],
+     "t": [
+      1.15,
+      1.6,
+      0.8
+     ],
+     "fov": 28
+    }
+   },
+   "actor": {
+    "pos": [
+     1,
+     0.8
+    ],
+    "yaw_deg": 90,
+    "poses": [
+     [
+      0,
+      "run"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 3.4,
+      "type": "!",
+      "dur": 1.8,
+      "anchor": "head"
+     }
+    ],
+    "prop": "umbrella",
+    "tilt_deg": 29.05
+   },
+   "rain": {
+    "vx": -5,
+    "count": 2000
+   },
+   "callout": {
+    "t": 1.4,
+    "title": "Runner’s frame",
+    "lines": [
+     "rain 9 m/s ↓",
+     "you 5 m/s →",
+     "apparent tilt 29.1°"
+    ]
+   }
+  },
+  {
+   "mode": "VOID_DIAGRAM",
+   "set": "void",
+   "min_dur": 10.8,
+   "vo": "But doesn't running mean hitting more rain? No. Your front sweeps the same column of rain at any speed. Only the rain on your head depends on time.",
+   "subtitle": "Doesn’t running mean hitting more rain? No. Your front sweeps **the same column of rain** at any speed. Only the rain on your head depends on time.",
+   "chapter": "Chapter III",
+   "title": "The Equation",
+   "stamp": "FRONT + TOP",
+   "camera": {
+    "type": "VOID_DIAGRAM",
+    "from": {
+     "p": [
+      0,
+      1.75,
+      9.7
+     ],
+     "t": [
+      0,
+      1.55,
+      0
+     ],
+     "fov": 32
+    },
+    "to": {
+     "p": [
+      0.2,
+      1.72,
+      9.1
+     ],
+     "t": [
+      0.2,
+      1.55,
+      0
+     ],
+     "fov": 32
+    }
+   },
+   "actor": {
+    "pos": [
+     -2.9,
+     0.3
+    ],
+    "yaw_deg": 20.05,
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.2,
+      "inspect_prop"
+     ],
+     [
+      3,
+      "present_diagram"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 1,
+      "type": "?",
+      "dur": 2,
+      "anchor": "head"
+     }
+    ]
+   },
+   "diagram": [
+    {
+     "type": "text",
+     "id": "wet",
+     "text": "WET  ∝",
+     "x": 220,
+     "y": 300,
+     "size": 112,
+     "t0": 0.4,
+     "dur": 0.6
+    },
+    {
+     "type": "text",
+     "id": "front",
+     "text": "FRONT",
+     "after": "wet",
+     "size": 112,
+     "t0": 1,
+     "dur": 0.5
+    },
+    {
+     "type": "text",
+     "id": "plus",
+     "text": "+",
+     "after": "front",
+     "size": 112,
+     "t0": 1.4,
+     "dur": 0.2
+    },
+    {
+     "type": "text",
+     "id": "top",
+     "text": "TOP × 9 / v",
+     "after": "plus",
+     "size": 112,
+     "color": "#e0a943",
+     "t0": 1.6,
+     "dur": 0.8
+    },
+    {
+     "type": "brace",
+     "under": "front",
+     "y": 340,
+     "t0": 4,
+     "dur": 0.6
+    },
+    {
+     "type": "text",
+     "text": "same at ANY speed",
+     "below": "front",
+     "y": 470,
+     "size": 62,
+     "t0": 4.5,
+     "dur": 0.6
+    },
+    {
+     "type": "brace",
+     "under": "top",
+     "y": 340,
+     "color": "#e0a943",
+     "t0": 7,
+     "dur": 0.6
+    },
+    {
+     "type": "text",
+     "text": "shrinks as v grows",
+     "below": "top",
+     "y": 470,
+     "size": 62,
+     "color": "#e0a943",
+     "t0": 7.6,
+     "dur": 0.6
+    },
+    {
+     "type": "text",
+     "text": "body:  front 0.7 m²   ·   top 0.1 m²",
+     "x": 220,
+     "y": 720,
+     "size": 66,
+     "t0": 9,
+     "dur": 0.8
+    },
+    {
+     "type": "line",
+     "a": [
+      220,
+      760
+     ],
+     "b": [
+      1100,
+      760
+     ],
+     "color": "#e0a943",
+     "width": 5,
+     "t0": 9.7,
+     "dur": 0.5
+    }
+   ]
+  },
+  {
+   "mode": "DIORAMA_3D",
+   "set": "study",
+   "min_dur": 9.8,
+   "vo": "Plug in the numbers. Walk a hundred metres, and you collect one point three units of water. Run it, only zero point eight eight.",
+   "subtitle": "Walk a hundred metres, and you collect **1.30** units of water. Run it: only **0.88**.",
+   "chapter": "Chapter III",
+   "title": "Running the Numbers",
+   "stamp": "D = 100 M",
+   "camera": {
+    "type": "OTS_CONFRONTATION",
+    "from": {
+     "p": [
+      1.35,
+      2.05,
+      3.9
+     ],
+     "t": [
+      -0.1,
+      1.4,
+      -0.6
+     ],
+     "fov": 34
+    },
+    "to": {
+     "p": [
+      0.95,
+      1.95,
+      3
+     ],
+     "t": [
+      0,
+      1.45,
+      -0.6
+     ],
+     "fov": 32
+    }
+   },
+   "actor": {
+    "pos": [
+     0,
+     0.5
+    ],
+    "yaw_deg": 180,
+    "poses": [
+     [
+      0,
+      "type_at_desk"
+     ],
+     [
+      8.1,
+      "shock_recoil"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 0.8,
+      "type": "?",
+      "dur": 1.6,
+      "anchor": "head"
+     },
+     {
+      "t": 8.2,
+      "type": "!",
+      "dur": 1.6,
+      "anchor": "head",
+      "gold": true
+     }
+    ]
+   },
+   "hooks": [
+    {
+     "t": 8.1,
+     "text": "−32% water",
+     "dur": 1.7,
+     "stat": true,
+     "gold": true
+    }
+   ],
+   "callout": {
+    "t": 0.8,
+    "title": "The model",
+    "lines": [
+     "front area  0.7 m²",
+     "top area  0.1 m²",
+     "distance  100 m",
+     "rain  9 m/s"
+    ]
+   },
+   "monitor": {
+    "title": "WETNESS OVER 100 m  (ρ·d units)",
+    "bars": [
+     {
+      "label": "WALK 1.5 m/s",
+      "value": 1.3
+     },
+     {
+      "label": "RUN 5 m/s",
+      "value": 0.88,
+      "gold": true
+     }
+    ],
+    "badge": "−32%",
+    "walk": [
+     2.6,
+     1.5
+    ],
+    "run": [
+     5.9,
+     1.3
+    ],
+    "save": 8
+   }
+  },
+  {
+   "mode": "VOID_DIAGRAM",
+   "set": "void",
+   "min_dur": 13.6,
+   "vo": "And the real experiment agrees. Peterson walked. Wallis ran. Then they weighed their clothes. Seven and a half ounces of water, against four and a half. Running was forty percent drier.",
+   "subtitle": "The real experiment agrees. Peterson walked. Wallis ran. They weighed their clothes: **7.5 oz** of water against **4.5 oz**. Running was **40% drier**.",
+   "chapter": "Chapter IV",
+   "title": "The Evidence",
+   "stamp": "CASE FILE · 1997",
+   "camera": {
+    "type": "VOID_DIAGRAM",
+    "from": {
+     "p": [
+      0,
+      1.75,
+      9.6
+     ],
+     "t": [
+      0,
+      1.55,
+      0
+     ],
+     "fov": 32
+    },
+    "to": {
+     "p": [
+      0.3,
+      1.72,
+      9
+     ],
+     "t": [
+      0.3,
+      1.55,
+      0
+     ],
+     "fov": 32
+    }
+   },
+   "actor": {
+    "pos": [
+     -2.9,
+     0.3
+    ],
+    "yaw_deg": 20.05,
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ],
+     [
+      12,
+      "shock_recoil"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 12.1,
+      "type": "!",
+      "dur": 1.4,
+      "anchor": "head",
+      "gold": true
+     }
+    ]
+   },
+   "diagram": [
+    {
+     "type": "text",
+     "text": "CASE FILE  ·  1997",
+     "x": 150,
+     "y": 150,
+     "size": 92,
+     "color": "#e0a943",
+     "t0": 0.2,
+     "dur": 0.8
+    },
+    {
+     "type": "text",
+     "text": "two meteorologists  ·  US National Climatic Data Center",
+     "x": 150,
+     "y": 235,
+     "size": 54,
+     "t0": 0.9,
+     "dur": 1.2
+    },
+    {
+     "type": "line",
+     "a": [
+      150,
+      270
+     ],
+     "b": [
+      1650,
+      270
+     ],
+     "color": "#e0a943",
+     "width": 5,
+     "t0": 1.6,
+     "dur": 0.6
+    },
+    {
+     "type": "stick",
+     "x": 260,
+     "y": 560,
+     "scale": 0.75,
+     "pose": "walk",
+     "t0": 2.4,
+     "dur": 0.5
+    },
+    {
+     "type": "text",
+     "text": "Peterson · walked",
+     "x": 360,
+     "y": 500,
+     "size": 62,
+     "t0": 2.6,
+     "dur": 0.6
+    },
+    {
+     "type": "stick",
+     "x": 260,
+     "y": 860,
+     "scale": 0.75,
+     "pose": "run",
+     "t0": 3.7,
+     "dur": 0.5
+    },
+    {
+     "type": "text",
+     "text": "Wallis · ran",
+     "x": 360,
+     "y": 800,
+     "size": 62,
+     "color": "#e0a943",
+     "t0": 3.9,
+     "dur": 0.5
+    },
+    {
+     "type": "text",
+     "text": "100 m  ·  identical tracksuits",
+     "x": 360,
+     "y": 640,
+     "size": 46,
+     "t0": 5,
+     "dur": 0.8
+    },
+    {
+     "type": "bar",
+     "x": 1000,
+     "y": 440,
+     "w": 750,
+     "h": 70,
+     "color": "#f2efe9",
+     "t0": 7,
+     "dur": 1.2
+    },
+    {
+     "type": "text",
+     "text": "7.5 oz",
+     "x": 1770,
+     "y": 500,
+     "size": 66,
+     "t0": 8,
+     "dur": 0.4
+    },
+    {
+     "type": "bar",
+     "x": 1000,
+     "y": 740,
+     "w": 450,
+     "h": 70,
+     "color": "#e0a943",
+     "t0": 9.3,
+     "dur": 1
+    },
+    {
+     "type": "text",
+     "text": "4.5 oz",
+     "x": 1470,
+     "y": 800,
+     "size": 66,
+     "color": "#e0a943",
+     "t0": 10.2,
+     "dur": 0.4
+    },
+    {
+     "type": "text",
+     "text": "running → 40% drier",
+     "x": 1000,
+     "y": 965,
+     "size": 80,
+     "color": "#e0a943",
+     "t0": 11.3,
+     "dur": 0.9
+    }
+   ],
+   "hooks": [
+    {
+     "t": 11.9,
+     "text": "40% drier",
+     "dur": 1.7,
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "CLIMAX",
+   "set": "street",
+   "min_dur": 6,
+   "vo": "The verdict is clear. With no wind... run.",
+   "subtitle": "The verdict is clear. With no wind… **run**.",
+   "chapter": "Chapter IV",
+   "title": "The Verdict",
+   "stamp": "LIGHTNING · 22:51",
+   "camera": {
+    "type": "ISOMETRIC_PUSH",
+    "from": {
+     "p": [
+      -2.2,
+      3.4,
+      9.8
+     ],
+     "t": [
+      -4,
+      1,
+      0
+     ],
+     "fov": 36
+    },
+    "to": {
+     "p": [
+      3.6,
+      2.6,
+      7
+     ],
+     "t": [
+      4,
+      1,
+      0.5
+     ],
+     "fov": 33
+    },
+    "track": 0.55
+   },
+   "actor": {
+    "path": {
+     "from": [
+      -7,
+      1.2
+     ],
+     "to": [
+      5.4,
+      0.3
+     ],
+     "t0": 0.2,
+     "t1": 4.2
+    },
+    "poses": [
+     [
+      0,
+      "run"
+     ],
+     [
+      4.3,
+      "shock_recoil"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 0.6,
+      "type": "dots",
+      "dur": 3.6,
+      "anchor": "back"
+     },
+     {
+      "t": 1.4,
+      "type": "(((",
+      "dur": 2.8,
+      "anchor": "back"
+     },
+     {
+      "t": 4.3,
+      "type": "!",
+      "dur": 1.6,
+      "anchor": "head",
+      "gold": true
+     }
+    ]
+   },
+   "rain": {
+    "vx": 0,
+    "count": 2200
+   },
+   "flashes": [
+    1.2,
+    3.05,
+    4.25
+   ],
+   "hooks": [
+    {
+     "t": 3.05,
+     "text": "Run.",
+     "dur": 2.9,
+     "gold": true
+    }
+   ],
+   "cutFlash": true
+  },
+  {
+   "mode": "MACRO_PROP",
+   "set": "pier",
+   "min_dur": 9.2,
+   "vo": "But there's a twist. With the wind at your back, flat out isn't best. Run at the wind's speed, and the rain falls straight past you.",
+   "subtitle": "But there’s a twist. With the wind at your back, flat out isn’t best. **Run at the wind’s speed**, and the rain falls straight past you.",
+   "chapter": "Chapter V",
+   "title": "The Twist",
+   "stamp": "WIND 3 M/S →",
+   "camera": {
+    "type": "MACRO_PROP",
+    "from": {
+     "p": [
+      -3.8,
+      1.5,
+      5.8
+     ],
+     "t": [
+      -2,
+      1.6,
+      0
+     ],
+     "fov": 28
+    },
+    "to": {
+     "p": [
+      3,
+      1.5,
+      5.8
+     ],
+     "t": [
+      4,
+      1.6,
+      0
+     ],
+     "fov": 28
+    },
+    "track": 0.5
+   },
+   "actor": {
+    "path": {
+     "from": [
+      -5.5,
+      0
+     ],
+     "to": [
+      5.4,
+      0
+     ],
+     "t0": 0.3,
+     "t1": 6.8
+    },
+    "poses": [
+     [
+      0,
+      "run"
+     ],
+     [
+      6.85,
+      "point"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 7,
+      "type": "!",
+      "dur": 2,
+      "anchor": "head"
+     }
+    ]
+   },
+   "rain": {
+    "vx": 3,
+    "count": 1900
+   },
+   "hooks": [
+    {
+     "t": 6.9,
+     "text": "Match the wind",
+     "dur": 2.2,
+     "stat": true,
+     "gold": true
+    }
+   ],
+   "callout": {
+    "t": 2.6,
+    "title": "Tailwind",
+    "lines": [
+     "wind 3 m/s →",
+     "you 3 m/s →",
+     "relative sideways: 0",
+     "front: dry"
+    ]
+   },
+   "cutFlash": true
+  },
+  {
+   "mode": "CHAPTER_CARD",
+   "set": "void",
+   "min_dur": 7.8,
+   "vo": "Riddle solved. Next time: you see a flash of lightning. How far away is it?",
+   "subtitle": "Riddle solved. Next time: you see a flash. **How far away is that lightning?**",
+   "chapter": "Epilogue",
+   "title": "Riddle Solved",
+   "stamp": "NEXT EPISODE ▸",
+   "camera": {
+    "type": "VOID_DIAGRAM",
+    "from": {
+     "p": [
+      0,
+      1.75,
+      9.5
+     ],
+     "t": [
+      0,
+      1.55,
+      0
+     ],
+     "fov": 32
+    }
+   },
+   "actor": {
+    "pos": [
+     -2.9,
+     0.3
+    ],
+    "yaw_deg": 20.05,
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ],
+     [
+      4.2,
+      "idle"
+     ]
+    ]
+   },
+   "diagram": [
+    {
+     "type": "text",
+     "id": "rs",
+     "text": "RIDDLE SOLVED",
+     "x": 1024,
+     "y": 230,
+     "size": 140,
+     "color": "#e0a943",
+     "align": "center",
+     "t0": 0.2,
+     "dur": 1
+    },
+    {
+     "type": "check",
+     "afterText": "rs",
+     "x": 0,
+     "y": 0,
+     "color": "#e0a943",
+     "t0": 1.1,
+     "dur": 0.4
+    },
+    {
+     "type": "text",
+     "text": "no wind  →  RUN  (30–40% drier)",
+     "x": 1024,
+     "y": 430,
+     "size": 82,
+     "align": "center",
+     "t0": 1.4,
+     "dur": 0.9
+    },
+    {
+     "type": "text",
+     "text": "tailwind  →  match the wind’s speed",
+     "x": 1024,
+     "y": 560,
+     "size": 82,
+     "align": "center",
+     "t0": 2.2,
+     "dur": 0.9
+    },
+    {
+     "type": "line",
+     "a": [
+      560,
+      640
+     ],
+     "b": [
+      1490,
+      640
+     ],
+     "color": "#e0a943",
+     "width": 5,
+     "t0": 3,
+     "dur": 0.5
+    },
+    {
+     "type": "text",
+     "text": "NEXT EPISODE",
+     "x": 1024,
+     "y": 760,
+     "size": 60,
+     "color": "#e0a943",
+     "align": "center",
+     "t0": 3.4,
+     "dur": 0.4
+    },
+    {
+     "type": "text",
+     "text": "how far away is that lightning?",
+     "x": 1024,
+     "y": 870,
+     "size": 72,
+     "align": "center",
+     "t0": 3.7,
+     "dur": 1.1
+    }
+   ]
+  }
+ ]
+}

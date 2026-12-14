@@ -1,0 +1,92 @@
+name: Riddle Autopilot
+
+on:
+  schedule:
+    - cron: '30 16 * * *'   # daily slot (16:30 UTC = 17:30 Berlin in winter); change post_hour_utc in config.json too
+    - cron: '50 */3 * * *'  # catch-up: GitHub sometimes starts scheduled runs late or drops them; gate.py skips if today is done
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: 'Episode id to make (leave empty = next one)'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Only make the video, do not post'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: riddle-autopilot
+  cancel-in-progress: false
+
+jobs:
+  make-and-post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Is today's posting slot still open?
+        id: gate
+        if: github.event_name == 'schedule'
+        run: python3 gate.py
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != 'true'
+        with:
+          python-version: '3.12'
+
+      - name: Cache voice model and browser
+        if: steps.gate.outputs.skip != 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.kokoro
+            ~/.cache/ms-playwright
+          key: riddle-tools-v1
+
+      - name: Install tools
+        if: steps.gate.outputs.skip != 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Make video and post
+        if: steps.gate.outputs.skip != 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.episode }}" ]; then ARGS="$ARGS --episode ${{ inputs.episode }}"; fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          python run.py $ARGS
+
+      - name: Keep a copy of the video (7 days)
+        if: always() && steps.gate.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ github.run_number }}
+          path: out/*/*-1080x1920.mp4
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Remember what was posted
+        if: always() && steps.gate.outputs.skip != 'true'
+        run: |
+          git config user.name "riddle-autopilot"
+          git config user.email "autopilot@users.noreply.github.com"
+          git add posted.json
+          [ -f topics_used.json ] && git add topics_used.json || true
+          [ -d episodes/auto ] && git add episodes/auto || true
+          [ -d previews ] && git add previews/*.jpg || true
+          git diff --cached --quiet || (git commit -m "posted: next riddle" && git pull --rebase -q && git push)
