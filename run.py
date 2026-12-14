@@ -77,6 +77,8 @@ def main():
     problems = [] if a.test else writer.validate(ep)
     if problems: sys.exit(f'{ep["id"]} has problems: {problems}')
     log(f'== {ep["id"]}: {ep["title"]}')
+    if not (a.dry_run or a.offline or a.test) and not (youtube.configured() or instagram.configured()):
+        log('No YouTube or Instagram secrets yet: nothing to post, so not filming. Add the secrets (SETUP.md) or use the dry-run box.'); return
     work = f'{ROOT}/out/{ep["id"]}'; os.makedirs(work, exist_ok=True)
     size = a.size or CFG.get('vertical_size', '1080x1920')
     video, total = make_video(ep, work, size, a.offline, log)
