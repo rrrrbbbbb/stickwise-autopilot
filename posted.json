@@ -1,1 +1,10 @@
-{"posted": []}
+{
+ "posted": [
+  {
+   "id": "001-rain-riddle",
+   "date": "2026-12-15T11:35+00:00",
+   "youtube": "Y-ZF-dZ82oE",
+   "instagram_error": "instagram create failed: HTTP 400 {\"error\":{\"message\":\"Unsupported post request. Object with ID 'media' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https:\\/\\/developers.facebook.com\\/docs\\/graph-api\",\"typ"
+  }
+ ]
+}
