@@ -27,7 +27,8 @@ def _account(version):
 def check(version='v25.0'):
     """For dry runs: say which Instagram account the token posts to, without posting."""
     g, ig, tok = _account(version)
-    me = requests.get(f'{g}/{ig}', params={'fields': 'username', 'access_token': tok}, timeout=60).json()
+    url = f'{g}/me' if tok.startswith('IG') else f'{g}/{ig}'
+    me = requests.get(url, params={'fields': 'username', 'access_token': tok}, timeout=60).json()
     return me.get('username') or me
 
 
