@@ -52,9 +52,21 @@ def main():
     ap.add_argument('--dry-run', action='store_true', help='make the video but do not post')
     ap.add_argument('--offline', action='store_true', help='test mode: silent narration, no posting')
     ap.add_argument('--size', default='')
+    ap.add_argument('--check', action='store_true', help='only test the YouTube/Instagram connections')
     ap.add_argument('--test', default='', help='make a test episode file (skips the length checks)')
     a = ap.parse_args()
     global CFG; CFG = json.load(open(f'{ROOT}/config.json'))
+    if a.check:
+        log(f'YouTube secrets set: {youtube.configured()}')
+        if youtube.configured():
+            try: log(f'  YouTube connection: {youtube.check()}')
+            except Exception as e: log(f'  YouTube connection FAILED: {str(e)[:300]}')
+        log(f'Instagram secrets set: {instagram.configured()}')
+        if instagram.configured():
+            try: log(f'  Instagram: would post to @{instagram.check(CFG.get("instagram_api_version", "v25.0"))}')
+            except Exception as e: log(f'  Instagram connection FAILED: {str(e)[:300]}')
+        log(f'Gemini key set: {bool(os.environ.get("GEMINI_API_KEY"))}')
+        return
     state_path = f'{ROOT}/posted.json'; state = json.load(open(state_path))
     eps = load_episodes(); done = {p['id'] for p in state['posted'] if p.get('youtube') or p.get('instagram')}
     retry = [p['id'] for p in state['posted'] if p.get('youtube') and not p.get('instagram') and p.get('instagram_error')]
