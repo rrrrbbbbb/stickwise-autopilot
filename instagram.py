@@ -10,24 +10,30 @@ def configured():
 
 
 def _account(version):
-    """Works with both kinds of token: an Instagram Login token (starts with IG, no Facebook Page needed) uses
-    graph.instagram.com, a Facebook Login token uses graph.facebook.com. IG_USER_ID is optional: it is looked up."""
-    tok = os.environ['IG_ACCESS_TOKEN'].strip().split()[-1]
-    if tok.startswith('IG'):
-        g = f'https://graph.instagram.com/{version}'
-        ig = os.environ.get('IG_USER_ID', '').strip()
-        if not ig:
-            me = requests.get(f'{g}/me', params={'fields': 'user_id,username', 'access_token': tok}, timeout=60).json()
-            if 'error' in me: raise RuntimeError(f"instagram token problem: {me['error'].get('message')}")
-            ig = str(me.get('user_id') or me.get('id'))
-        return g, ig, tok
-    return f'https://graph.facebook.com/{version}', os.environ['IG_USER_ID'].strip(), tok
+    """Works with both kinds of token. Instagram Login tokens use graph.instagram.com and need no Facebook Page;
+    Facebook Login tokens use graph.facebook.com and the Page's linked Instagram account. IG_USER_ID is optional."""
+    tok = os.environ['IG_ACCESS_TOKEN'].strip().strip('"').strip("'").split()[-1]
+    ig = os.environ.get('IG_USER_ID', '').strip()
+    g = f'https://graph.instagram.com/{version}'
+    me = requests.get(f'{g}/me', params={'fields': 'user_id,username', 'access_token': tok}, timeout=60).json()
+    if 'error' not in me:
+        return g, ig or str(me.get('user_id') or me.get('id')), tok
+    g = f'https://graph.facebook.com/{version}'
+    if not ig:
+        pages = requests.get(f'{g}/me/accounts', params={'fields': 'name,instagram_business_account{id,username}', 'access_token': tok}, timeout=60).json()
+        if 'error' in pages: raise RuntimeError(f"instagram token problem: {pages['error'].get('message')}")
+        found = [p['instagram_business_account'] for p in pages.get('data', []) if p.get('instagram_business_account')]
+        want = os.environ.get('IG_USERNAME', '').strip().lstrip('@').lower()
+        pick = next((a for a in found if want and a.get('username', '').lower() == want), found[0] if found else None)
+        if not pick: raise RuntimeError('this token has no Instagram professional account linked to a Facebook Page; make an Instagram Login token instead (SETUP.md)')
+        ig = pick['id']
+    return g, ig, tok
 
 
 def check(version='v25.0'):
     """For dry runs: say which Instagram account the token posts to, without posting."""
     g, ig, tok = _account(version)
-    url = f'{g}/me' if tok.startswith('IG') else f'{g}/{ig}'
+    url = f'{g}/me' if 'graph.instagram.com' in g else f'{g}/{ig}'
     me = requests.get(url, params={'fields': 'username', 'access_token': tok}, timeout=60).json()
     return me.get('username') or me
 
