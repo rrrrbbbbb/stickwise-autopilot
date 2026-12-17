@@ -1,0 +1,287 @@
+{
+ "id": "011-phantom-jam",
+ "title": "The Phantom Jam: traffic jams from nowhere",
+ "voice": "bm_george",
+ "speed": 0.92,
+ "yt_title": "Traffic jams with NO cause? Scientists filmed one 🚗",
+ "caption": "No accident. No roadworks. Still a jam. 🚗 In 2008, 22 cars on a circle showed why, and why jams move backwards.",
+ "tags": "#stickwise #science #physics #traffic #driving #didyouknow #shorts",
+ "sources": [
+  "Sugiyama et al. (2008), Traffic jams without bottlenecks, New Journal of Physics 10, 033001"
+ ],
+ "beats": [
+  {
+   "mode": "COLD_OPEN",
+   "set": "street",
+   "camera": "cold",
+   "cutFlash": true,
+   "vo": "No accident. No roadworks.",
+   "actor": {
+    "action": "walk_across"
+   },
+   "hooks": [
+    {
+     "at": 0.1,
+     "text": "No accident."
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "street",
+   "camera": "wide",
+   "cutFlash": true,
+   "vo": "And yet, the traffic stops.",
+   "actor": {
+    "action": "stand_front",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.5,
+      "shock_recoil"
+     ]
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.2,
+     "text": "Stop.",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "vo": "In two thousand and eight, Japanese scientists put twenty-two cars on a circular track to find out why.",
+   "diagram": {
+    "template": "number",
+    "value": "22 cars",
+    "caption": "one circle, about 230 metres around"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.2,
+      "point"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "min_dur": 4.6,
+   "flashes": [
+    0.05
+   ],
+   "vo": "What they filmed was a traffic jam born from nothing.",
+   "actor": {
+    "action": "stand"
+   },
+   "diagram": {
+    "template": "title",
+    "title": "THE PHANTOM JAM",
+    "subtitle": "a documentary in four chapters"
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter I",
+   "title": "The Experiment",
+   "stamp": "SUGIYAMA · 2008",
+   "vo": "The drivers were told to drive at a steady speed around a circle about two hundred and thirty metres long. Within minutes, a jam appeared on its own.",
+   "diagram": {
+    "template": "steps",
+    "title": "THE EXPERIMENT",
+    "steps": [
+     "22 drivers",
+     "a steady speed",
+     "a 230 m circle"
+    ],
+    "result": "within minutes: a jam"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "study",
+   "camera": "ots",
+   "chapter": "Chapter I",
+   "title": "The Experiment",
+   "stamp": "2008 · THE PAPER",
+   "vo": "Their study was titled: traffic jams without bottlenecks. The title says it all.",
+   "actor": {
+    "action": "desk"
+   },
+   "callout": {
+    "at": 0.2,
+    "title": "Sugiyama et al., 2008",
+    "lines": [
+     "New Journal of Physics",
+     "\"Traffic jams without bottlenecks\""
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "The Wave",
+   "stamp": "ONE BRAKE",
+   "vo": "One driver brakes slightly. The driver behind reacts a moment later and brakes a little harder. A few cars back, someone has to stop.",
+   "diagram": {
+    "template": "steps",
+    "title": "HOW A PHANTOM JAM GROWS",
+    "steps": [
+     "one driver brakes a little",
+     "the next brakes harder",
+     "someone has to stop"
+    ],
+    "result": "a stop-and-go wave"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "The Wave",
+   "stamp": "AGAINST THE FLOW",
+   "vo": "Here's the strange part: the cars move forward, but the jam itself travels backwards, against the traffic.",
+   "diagram": {
+    "template": "compare",
+    "title": "WHICH WAY IT MOVES",
+    "left": {
+     "label": "the cars",
+     "value": "forward →",
+     "pose": "run"
+    },
+    "right": {
+     "label": "the jam wave",
+     "value": "← backward",
+     "gold": true,
+     "pose": "stand"
+    },
+    "verdict": "the jam travels against the traffic"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.72,
+     "text": "Backwards",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "CLIMAX",
+   "set": "street",
+   "camera": "climax",
+   "chapter": "Chapter III",
+   "title": "The Ghost",
+   "stamp": "CAUSE LONG GONE",
+   "cutFlash": true,
+   "vo": "That's why you can hit a jam whose cause disappeared long before you arrived.",
+   "actor": {
+    "action": "run_across"
+   },
+   "hooks": [
+    {
+     "at": 0.45,
+     "text": "Cause long gone.",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter IV",
+   "title": "The Twist",
+   "stamp": "YOU CAN HELP",
+   "vo": "The twist: you can help. Keeping a steady gap and avoiding sudden braking lets the wave fade, instead of grow.",
+   "diagram": {
+    "template": "steps",
+    "title": "HOW TO FIGHT IT",
+    "steps": [
+     "keep a steady gap",
+     "avoid hard braking",
+     "let the wave fade"
+    ],
+    "result": "smooth drivers dissolve jams"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "sting": true
+  },
+  {
+   "mode": "CHAPTER_CARD",
+   "set": "void",
+   "chapter": "Epilogue",
+   "title": "Riddle Solved",
+   "stamp": "NEXT EPISODE ▸",
+   "vo": "Riddle solved. Next time: why do you feel lighter in a lift that starts going down?",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ],
+     [
+      4.0,
+      "idle"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "list",
+    "items": [
+     "tiny brakes grow into jams",
+     "jams travel backwards",
+     "steady gaps fade them"
+    ],
+    "next": "why do you feel lighter in a lift going down?"
+   }
+  }
+ ]
+}

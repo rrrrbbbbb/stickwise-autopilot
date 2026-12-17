@@ -1,0 +1,355 @@
+{
+ "id": "007-butter-side-down",
+ "title": "The Toast Conspiracy: why it lands butter-side down",
+ "voice": "bm_george",
+ "speed": 0.92,
+ "yt_title": "Why toast ALWAYS lands butter-side down (it's physics) 🍞",
+ "caption": "It's not bad luck. 🍞 A physicist worked it out in 1995, and the culprit is your table.",
+ "tags": "#stickwise #science #physics #toast #murphyslaw #didyouknow #shorts",
+ "sources": [
+  "R. A. J. Matthews (1995), Tumbling toast, Murphy's Law and the fundamental constants, European Journal of Physics 16, 172",
+  "Ig Nobel Prize in Physics 1996"
+ ],
+ "beats": [
+  {
+   "mode": "COLD_OPEN",
+   "set": "home",
+   "camera": "kitchen",
+   "cutFlash": true,
+   "vo": "Breakfast. The toast slides off the table.",
+   "actor": {
+    "action": "kitchen"
+   },
+   "hooks": [
+    {
+     "at": 0.1,
+     "text": "Slide…"
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "home",
+   "camera": "wide",
+   "cutFlash": true,
+   "vo": "Butter-side down. Again.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.4,
+      "shock_recoil"
+     ]
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.2,
+     "text": "Splat.",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "vo": "In nineteen ninety-five, a physicist decided to find out whether it's just bad luck.",
+   "diagram": {
+    "template": "number",
+    "value": "1995",
+    "caption": "a physicist investigates"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.2,
+      "point"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "min_dur": 4.6,
+   "flashes": [
+    0.05
+   ],
+   "vo": "The answer is hidden in the height of your table.",
+   "actor": {
+    "action": "stand"
+   },
+   "diagram": {
+    "template": "title",
+    "title": "THE TOAST CONSPIRACY",
+    "subtitle": "a documentary in four chapters"
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter I",
+   "title": "The Spin",
+   "stamp": "TABLE EDGE",
+   "vo": "When toast slides over the edge of a table, gravity tips it forward, and it starts to spin as it falls.",
+   "diagram": {
+    "template": "steps",
+    "title": "WHAT HAPPENS AT THE EDGE",
+    "steps": [
+     "toast hangs over the edge",
+     "gravity tips it over",
+     "it starts to spin"
+    ],
+    "result": "it falls while rotating"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "home",
+   "camera": "kitchen",
+   "chapter": "Chapter I",
+   "title": "The Spin",
+   "stamp": "07:45 · KITCHEN",
+   "vo": "Physicist Robert Matthews worked out exactly how fast it spins, and how long it has before it hits the floor.",
+   "actor": {
+    "action": "kitchen"
+   },
+   "callout": {
+    "at": 0.2,
+    "title": "Robert Matthews, 1995",
+    "lines": [
+     "European Journal of Physics",
+     "\"Tumbling toast, Murphy's Law…\""
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "The Half Turn",
+   "stamp": "75 CM",
+   "vo": "From a typical table, about seventy-five centimetres high, toast falls for about four tenths of a second. That's only enough time for about half a turn.",
+   "diagram": {
+    "template": "compare",
+    "title": "HOW FAR IT TURNS",
+    "left": {
+     "label": "time to fall 75 cm",
+     "value": "≈ 0.4 s",
+     "pose": "stand"
+    },
+    "right": {
+     "label": "turn in that time",
+     "value": "≈ ½ turn",
+     "gold": true,
+     "pose": "run"
+    },
+    "verdict": "butter starts up… ends down"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.72,
+     "text": "½ turn",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "The Half Turn",
+   "stamp": "THE MATHS",
+   "vo": "Half a turn means the buttered side, which started on top, ends up underneath.",
+   "diagram": {
+    "template": "formula",
+    "formula": "t = √(2h ÷ g)",
+    "lines": [
+     "h = 0.75 m, g = 9.81 m/s²",
+     "t ≈ 0.39 s"
+    ],
+    "note": "half a turn: butter-side down"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "CLIMAX",
+   "set": "home",
+   "camera": "wide",
+   "chapter": "Chapter III",
+   "title": "The Real Culprit",
+   "stamp": "IT'S THE TABLE",
+   "cutFlash": true,
+   "vo": "So it isn't the butter. The butter barely weighs anything. It's the height of the table.",
+   "actor": {
+    "action": "walk_across"
+   },
+   "hooks": [
+    {
+     "at": 0.45,
+     "text": "It's the table.",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter III",
+   "title": "The Real Culprit",
+   "stamp": "≈ 3 METRES",
+   "vo": "To give toast time for a full turn and a butter-up landing, Matthews calculated you'd need a table about three metres high.",
+   "diagram": {
+    "template": "bars",
+    "title": "TABLE HEIGHT vs LANDING",
+    "subtitle": "Matthews, 1995",
+    "bars": [
+     {
+      "label": "normal table",
+      "value": 0.75,
+      "display": "0.75",
+      "unit": "m",
+      "pose": "stand"
+     },
+     {
+      "label": "butter-up table",
+      "value": 3,
+      "display": "≈ 3",
+      "unit": "m",
+      "pose": "run",
+      "gold": true
+     }
+    ],
+    "result": "you'd need a 3-metre table"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter IV",
+   "title": "The Twist",
+   "stamp": "IG NOBEL · 1996",
+   "vo": "The twist: this work won Matthews the Ig Nobel Prize in Physics, awarded for research that first makes people laugh, and then makes them think.",
+   "diagram": {
+    "template": "number",
+    "value": "1996",
+    "caption": "Ig Nobel Prize in Physics"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.0,
+      "shock_recoil"
+     ],
+     [
+      3.0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "sting": true
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter IV",
+   "title": "The Twist",
+   "stamp": "SAVE YOUR TOAST",
+   "vo": "If it starts to slide, give it a quick push. Leaving the table faster, it has less time to tip and spin, and a better chance of landing butter-side up.",
+   "diagram": {
+    "template": "steps",
+    "title": "HOW TO SAVE YOUR TOAST",
+    "steps": [
+     "see it sliding",
+     "push it off fast",
+     "it spins less"
+    ],
+    "result": "more chance: butter-up"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "CHAPTER_CARD",
+   "set": "void",
+   "chapter": "Epilogue",
+   "title": "Riddle Solved",
+   "stamp": "NEXT EPISODE ▸",
+   "vo": "Riddle solved. Next time: should you add the milk to your coffee now, or later?",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ],
+     [
+      4.0,
+      "idle"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "list",
+    "items": [
+     "toast turns about half a turn",
+     "table height decides the landing",
+     "push it fast to save it"
+    ],
+    "next": "milk in your coffee: now, or later?"
+   }
+  }
+ ]
+}

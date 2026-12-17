@@ -1,0 +1,365 @@
+{
+ "id": "006-raindrop-speed-limit",
+ "title": "The Raindrop Speed Limit",
+ "voice": "bm_george",
+ "speed": 0.92,
+ "yt_title": "Why don't raindrops hit you at 700 km/h? 🌧️",
+ "caption": "A raindrop falls 2 km… so why doesn't it hit like a bullet? 🌧️ The answer is a speed limit.",
+ "tags": "#stickwise #science #physics #rain #weather #didyouknow #shorts",
+ "sources": [
+  "Gunn & Kinzer (1949), The terminal velocity of fall for water droplets in stagnant air, Journal of Meteorology",
+  "NASA Global Precipitation Measurement: raindrop shapes"
+ ],
+ "beats": [
+  {
+   "mode": "COLD_OPEN",
+   "set": "rooftop",
+   "camera": "sky",
+   "cutFlash": true,
+   "vo": "A raindrop falls two kilometres.",
+   "actor": {
+    "action": "stand"
+   },
+   "hooks": [
+    {
+     "at": 0.08,
+     "text": "2 km."
+    }
+   ],
+   "sky": "storm",
+   "rain": true,
+   "flashes": [
+    0.2
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "street",
+   "camera": "cold",
+   "cutFlash": true,
+   "vo": "Without air, it would hit you at about seven hundred kilometres an hour.",
+   "actor": {
+    "action": "walk_across"
+   },
+   "hooks": [
+    {
+     "at": 0.4,
+     "text": "700 km/h",
+     "gold": true
+    }
+   ],
+   "rain": true
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "street",
+   "camera": "macro",
+   "cutFlash": true,
+   "vo": "Yet it lands gently, at about nine metres per second.",
+   "actor": {
+    "action": "stand",
+    "prop": "umbrella",
+    "tilt_deg": 0
+   },
+   "hooks": [
+    {
+     "at": 0.3,
+     "text": "9 m/s"
+    }
+   ],
+   "rain": true
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "vo": "In nineteen forty-nine, two scientists measured how fast raindrops can fall. They found a speed limit.",
+   "diagram": {
+    "template": "number",
+    "value": "9.2 m/s",
+    "caption": "the fastest raindrops ever measured"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.2,
+      "point"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "min_dur": 4.6,
+   "flashes": [
+    0.05
+   ],
+   "vo": "So what stops a raindrop from going faster?",
+   "actor": {
+    "action": "stand"
+   },
+   "diagram": {
+    "template": "title",
+    "title": "THE RAINDROP SPEED LIMIT",
+    "subtitle": "a documentary in four chapters"
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter I",
+   "title": "The Fall",
+   "stamp": "NO AIR",
+   "vo": "Drop something two kilometres with no air in the way, and gravity alone would speed it up to almost two hundred metres per second.",
+   "diagram": {
+    "template": "formula",
+    "formula": "v = √(2 × g × h)",
+    "lines": [
+     "g = 9.81 m/s²",
+     "h = 2,000 m",
+     "v ≈ 198 m/s ≈ 713 km/h"
+    ],
+    "note": "faster than a racing car"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.72,
+     "text": "198 m/s",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "rooftop",
+   "camera": "ots",
+   "chapter": "Chapter I",
+   "title": "The Fall",
+   "stamp": "22:10 · STORM",
+   "vo": "That would hurt. A lot. So something must be slowing every raindrop down.",
+   "actor": {
+    "action": "stand"
+   },
+   "sky": "storm",
+   "rain": true,
+   "flashes": [
+    1.0
+   ]
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "The Drag",
+   "stamp": "AIR PUSHES BACK",
+   "vo": "Air pushes back on a falling drop, and the faster it falls, the harder the air pushes. Soon that push equals the drop's weight, and it stops speeding up.",
+   "diagram": {
+    "template": "steps",
+    "title": "HOW A DROP FINDS ITS SPEED",
+    "steps": [
+     "gravity pulls down",
+     "air pushes back harder",
+     "the forces balance"
+    ],
+    "result": "terminal velocity"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "The Drag",
+   "stamp": "GUNN & KINZER · 1949",
+   "vo": "Tiny drizzle drifts down at about two metres per second. Big drops reach about nine. That top speed is called terminal velocity.",
+   "diagram": {
+    "template": "bars",
+    "title": "HOW FAST RAIN FALLS",
+    "subtitle": "Gunn & Kinzer, 1949",
+    "bars": [
+     {
+      "label": "drizzle · 0.5 mm",
+      "value": 2,
+      "display": "≈ 2",
+      "unit": "m/s",
+      "pose": "stand"
+     },
+     {
+      "label": "raindrop · 2 mm",
+      "value": 6.5,
+      "display": "≈ 6.5",
+      "unit": "m/s",
+      "pose": "walk"
+     },
+     {
+      "label": "big drop · 5 mm",
+      "value": 9,
+      "display": "≈ 9",
+      "unit": "m/s",
+      "pose": "run",
+      "gold": true
+     }
+    ],
+    "result": "bigger drops fall faster"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "CLIMAX",
+   "set": "street",
+   "camera": "climax",
+   "chapter": "Chapter III",
+   "title": "The Limit",
+   "stamp": "WHY NOT FASTER?",
+   "cutFlash": true,
+   "vo": "So why can't drops just grow bigger, and fall even faster?",
+   "actor": {
+    "action": "run_across"
+   },
+   "hooks": [
+    {
+     "at": 0.45,
+     "text": "Why not faster?",
+     "gold": true
+    }
+   ],
+   "rain": true,
+   "flashes": [
+    1.4
+   ]
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter III",
+   "title": "The Limit",
+   "stamp": "5–6 MM",
+   "vo": "Because big drops don't survive. Past about five or six millimetres, the rushing air tears them apart into smaller drops, which fall more slowly.",
+   "diagram": {
+    "template": "compare",
+    "title": "WHY THERE IS A LIMIT",
+    "left": {
+     "label": "drop under ~5 mm",
+     "value": "holds",
+     "pose": "stand"
+    },
+    "right": {
+     "label": "drop over ~5–6 mm",
+     "value": "bursts",
+     "note": "torn apart by the air",
+     "gold": true,
+     "pose": "run"
+    },
+    "verdict": "big drops shatter into smaller ones"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter IV",
+   "title": "The Twist",
+   "stamp": "NOT A TEARDROP",
+   "vo": "And the twist: raindrops aren't tear-shaped at all. NASA scientists describe big ones as flattened, like hamburger buns, just before they burst.",
+   "diagram": {
+    "template": "number",
+    "value": "NOT A TEAR",
+    "caption": "big raindrops look like hamburger buns"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.0,
+      "shock_recoil"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 1.1,
+      "type": "!",
+      "gold": true
+     }
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.72,
+     "text": "Hamburger buns",
+     "stat": true,
+     "gold": true
+    }
+   ],
+   "sting": true
+  },
+  {
+   "mode": "CHAPTER_CARD",
+   "set": "void",
+   "chapter": "Epilogue",
+   "title": "Riddle Solved",
+   "stamp": "NEXT EPISODE ▸",
+   "vo": "Riddle solved. Next time: why does toast always land butter-side down?",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ],
+     [
+      4.0,
+      "idle"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "list",
+    "items": [
+     "air drag sets the speed limit",
+     "big drops: about 9 m/s",
+     "too big? they burst"
+    ],
+    "next": "why does toast land butter-side down?"
+   }
+  }
+ ]
+}

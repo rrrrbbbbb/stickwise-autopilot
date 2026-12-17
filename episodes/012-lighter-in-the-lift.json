@@ -1,0 +1,314 @@
+{
+ "id": "012-lighter-in-the-lift",
+ "title": "The Lift Scale: why you weigh less going down",
+ "voice": "bm_george",
+ "speed": 0.92,
+ "yt_title": "You weigh LESS in a lift going down. Here's why 🛗",
+ "caption": "Stand on a scale in a lift and watch the number change. 🛗 It's the same physics that makes astronauts float.",
+ "tags": "#stickwise #science #physics #gravity #space #didyouknow #shorts",
+ "sources": [
+  "Newton's second law: apparent weight N = m(g ± a)"
+ ],
+ "beats": [
+  {
+   "mode": "COLD_OPEN",
+   "set": "rooftop",
+   "camera": "wide",
+   "cutFlash": true,
+   "vo": "Stand on a scale in a lift.",
+   "actor": {
+    "action": "stand_front"
+   },
+   "hooks": [
+    {
+     "at": 0.15,
+     "text": "Scale."
+    }
+   ],
+   "sky": "night"
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "home",
+   "camera": "wide",
+   "cutFlash": true,
+   "vo": "The lift starts going down, and suddenly you weigh less.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.0,
+      "shock_recoil"
+     ]
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.45,
+     "text": "Lighter?",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "vo": "For a seventy-kilogram person, the scale can drop by about seven kilograms.",
+   "diagram": {
+    "template": "number",
+    "value": "−7 kg",
+    "caption": "on the scale, for a moment"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.2,
+      "point"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "min_dur": 4.6,
+   "flashes": [
+    0.05
+   ],
+   "vo": "You haven't lost weight. The scale is telling you something else.",
+   "actor": {
+    "action": "stand"
+   },
+   "diagram": {
+    "template": "title",
+    "title": "THE LIFT SCALE",
+    "subtitle": "a documentary in four chapters"
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter I",
+   "title": "The Push",
+   "stamp": "WHAT IT MEASURES",
+   "vo": "A scale doesn't measure your mass directly. It measures how hard the floor pushes up on you.",
+   "diagram": {
+    "template": "steps",
+    "title": "WHAT A SCALE MEASURES",
+    "steps": [
+     "gravity pulls you down",
+     "the floor pushes you up",
+     "the scale reads the push"
+    ],
+    "result": "not your mass"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter I",
+   "title": "The Push",
+   "stamp": "g ± a",
+   "vo": "When the lift speeds up downwards, the floor pushes less, so you read lighter. Speeding up upwards, you read heavier.",
+   "diagram": {
+    "template": "formula",
+    "formula": "reading = m × (g ± a)",
+    "lines": [
+     "g = 9.81 m/s²",
+     "a = the lift's acceleration",
+     "speeding up: + going up, − going down"
+    ],
+    "note": "steady speed: normal weight"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "The Numbers",
+   "stamp": "1 m/s²",
+   "vo": "With the lift accelerating at one metre per second squared, the scale shows about seventy-seven kilograms going up, and sixty-three going down.",
+   "diagram": {
+    "template": "bars",
+    "title": "A 70 KG PERSON IN A LIFT",
+    "subtitle": "lift speeding up at 1 m/s²",
+    "bars": [
+     {
+      "label": "starting up",
+      "value": 77,
+      "display": "≈ 77",
+      "unit": "kg",
+      "pose": "stand"
+     },
+     {
+      "label": "steady speed",
+      "value": 70,
+      "unit": "kg",
+      "pose": "stand"
+     },
+     {
+      "label": "starting down",
+      "value": 63,
+      "display": "≈ 63",
+      "unit": "kg",
+      "pose": "walk",
+      "gold": true
+     }
+    ],
+    "result": "only while it speeds up or slows"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.72,
+     "text": "63 kg",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "rooftop",
+   "camera": "ots",
+   "chapter": "Chapter II",
+   "title": "The Numbers",
+   "stamp": "STEADY SPEED",
+   "vo": "At a steady speed, in either direction, the scale reads exactly your normal weight.",
+   "actor": {
+    "action": "stand"
+   },
+   "sky": "night"
+  },
+  {
+   "mode": "CLIMAX",
+   "set": "rooftop",
+   "camera": "sky",
+   "chapter": "Chapter III",
+   "title": "Free Fall",
+   "stamp": "THE CABLE SNAPS",
+   "cutFlash": true,
+   "vo": "Now imagine the cable snaps, and the lift falls freely. The scale would read zero.",
+   "actor": {
+    "action": "stand"
+   },
+   "hooks": [
+    {
+     "at": 0.45,
+     "text": "Zero.",
+     "gold": true
+    }
+   ],
+   "sky": "storm",
+   "flashes": [
+    0.5
+   ]
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter IV",
+   "title": "The Twist",
+   "stamp": "ALWAYS FALLING",
+   "vo": "The twist: that's exactly why astronauts feel weightless. They are not beyond gravity. They're falling around the Earth all the time.",
+   "diagram": {
+    "template": "compare",
+    "title": "WEIGHTLESS",
+    "left": {
+     "label": "a falling lift",
+     "value": "0 kg",
+     "note": "the scale reads nothing",
+     "pose": "run"
+    },
+    "right": {
+     "label": "an astronaut in orbit",
+     "value": "0 kg",
+     "note": "falling around Earth",
+     "gold": true,
+     "pose": "stand"
+    },
+    "verdict": "weightless means falling"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.72,
+     "text": "Always falling",
+     "stat": true,
+     "gold": true
+    }
+   ],
+   "sting": true
+  },
+  {
+   "mode": "CHAPTER_CARD",
+   "set": "void",
+   "chapter": "Epilogue",
+   "title": "Riddle Solved",
+   "stamp": "NEXT EPISODE ▸",
+   "vo": "Riddle solved. Next time: why do frozen pipes burst?",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ],
+     [
+      4.0,
+      "idle"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "list",
+    "items": [
+     "scales measure the floor's push",
+     "speeding down → lighter",
+     "free fall → weightless"
+    ],
+    "next": "why do frozen pipes burst?"
+   }
+  }
+ ]
+}

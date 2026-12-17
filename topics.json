@@ -1,42 +1,133 @@
 [
- {"topic": "Why can't a raindrop fall faster than about 9 metres per second?",
+ {
+  "topic": "Why can't a raindrop fall faster than about 9 metres per second?",
   "facts": "A falling raindrop speeds up until air drag equals its weight; then it stops accelerating (terminal velocity). Drag grows with speed (roughly with speed squared at these sizes). Small drizzle drops (~0.5 mm) fall only about 2 m/s; large drops of about 5 mm fall about 9 m/s. Gunn and Kinzer (1949) measured raindrop terminal velocities precisely, topping out around 9.2 m/s. Big drops are not tear-shaped: they flatten like a hamburger bun, and drops larger than about 5-6 mm usually break apart, so rain has a speed limit. Without air resistance, a drop from a cloud 2 km up would hit the ground at about 200 m/s (v = sqrt(2gh)).",
-  "sources": ["Gunn & Kinzer (1949), 'The terminal velocity of fall for water droplets in stagnant air', Journal of Meteorology", "NASA Global Precipitation Measurement: raindrops are shaped like hamburger buns, not teardrops"],
-  "twist": "Raindrops are not tear-shaped at all: large ones look like hamburger buns and then burst."},
- {"topic": "Why does toast land butter-side down?",
+  "sources": [
+   "Gunn & Kinzer (1949), 'The terminal velocity of fall for water droplets in stagnant air', Journal of Meteorology",
+   "NASA Global Precipitation Measurement: raindrops are shaped like hamburger buns, not teardrops"
+  ],
+  "twist": "Raindrops are not tear-shaped at all: large ones look like hamburger buns and then burst."
+ },
+ {
+  "topic": "Why does toast land butter-side down?",
   "facts": "Physicist Robert Matthews analysed falling toast in 1995 (European Journal of Physics, 'Tumbling toast, Murphy's Law and the fundamental constants'). Toast sliding off a table edge starts to rotate; from a typical table height of about 75 cm it only has time to turn about half a revolution before it lands, so the buttered top ends up underneath. The butter itself adds very little weight; the height of the table is what matters. To make toast land butter-up it would need a table about 3 m high. Matthews won the 1996 Ig Nobel Prize in Physics for this work. A practical fix: if toast starts to slide off, push it hard so it spins faster, or let it fall from a taller height.",
-  "sources": ["R. A. J. Matthews (1995), European Journal of Physics 16, 172", "Ig Nobel Prize in Physics 1996"],
-  "twist": "The real culprit is the height of the table, which is set by the size of the human body."},
- {"topic": "Should you add the milk to your coffee now, or later?",
+  "sources": [
+   "R. A. J. Matthews (1995), European Journal of Physics 16, 172",
+   "Ig Nobel Prize in Physics 1996"
+  ],
+  "twist": "The real culprit is the height of the table, which is set by the size of the human body."
+ },
+ {
+  "topic": "Should you add the milk to your coffee now, or later?",
   "facts": "Newton's law of cooling (1701): a hot drink loses heat at a rate roughly proportional to the temperature difference between the drink and the room. A hotter cup cools faster. If you must wait before drinking, adding cold milk immediately lowers the temperature difference, so the mixture then loses heat more slowly, and it ends up warmer when you drink it than if you add the milk at the end. If you will drink straight away, it makes no difference. Typical numbers for illustration: coffee at 90 °C in a 20 °C room is 70 °C above the room; with milk added first it might be 75 °C, only 55 °C above the room, so it cools more slowly.",
-  "sources": ["Isaac Newton (1701), law of cooling", "Rate of cooling ∝ (T - T_room)"],
-  "twist": "If you drink straight away, it makes no difference at all. Only the waiting matters."},
- {"topic": "How far away is the horizon?",
+  "sources": [
+   "Isaac Newton (1701), law of cooling",
+   "Rate of cooling ∝ (T - T_room)"
+  ],
+  "twist": "If you drink straight away, it makes no difference at all. Only the waiting matters."
+ },
+ {
+  "topic": "How far away is the horizon?",
   "facts": "Earth's radius is about 6,371 km. Distance to the horizon d ≈ sqrt(2 × R × h), which works out to about 3.57 × sqrt(h) kilometres with h in metres (ignoring refraction). Standing on a beach with your eyes 1.7 m up: about 4.7 km. From a 100 m cliff: about 36 km. From an airliner at 10,000 m: about 357 km. Light bending in the atmosphere (refraction) usually makes the real horizon a few percent farther. Ships disappear hull-first over the horizon because of Earth's curve.",
-  "sources": ["Horizon distance d = sqrt(2Rh), R = 6371 km", "Standard geometry of a sphere"],
-  "twist": "Doubling your height does not double your view: it only multiplies it by about 1.4 (the square root)."},
- {"topic": "Why does a single shared queue beat picking the shortest line?",
+  "sources": [
+   "Horizon distance d = sqrt(2Rh), R = 6371 km",
+   "Standard geometry of a sphere"
+  ],
+  "twist": "Doubling your height does not double your view: it only multiplies it by about 1.4 (the square root)."
+ },
+ {
+  "topic": "Why does a single shared queue beat picking the shortest line?",
   "facts": "With several separate lines, one slow customer blocks everyone behind them, and the chance that your line is the fastest among three is only about one in three. A single 'serpentine' queue feeding several tills means everyone waits roughly the same time and no one gets stuck behind a slow payment. Little's Law (John Little, 1961): average number in a queue = arrival rate × average waiting time (L = λW). Many banks and airports use single queues for this reason.",
-  "sources": ["J. D. C. Little (1961), 'A proof for the queuing formula L = λW', Operations Research", "Queueing theory, multi-server single-queue systems"],
-  "twist": "The single queue does not make the average wait shorter: it makes it fair and predictable."},
- {"topic": "Why do traffic jams appear out of nowhere?",
+  "sources": [
+   "J. D. C. Little (1961), 'A proof for the queuing formula L = λW', Operations Research",
+   "Queueing theory, multi-server single-queue systems"
+  ],
+  "twist": "The single queue does not make the average wait shorter: it makes it fair and predictable."
+ },
+ {
+  "topic": "Why do traffic jams appear out of nowhere?",
   "facts": "In 2008 Japanese researchers led by Yuki Sugiyama asked 22 drivers to drive at a steady speed around a circular track (about 230 m around). Within minutes, a jam formed on its own: one driver braked slightly, the driver behind braked a bit more, and a stop-and-go wave appeared with no accident or bottleneck. Such 'phantom jams' travel backwards along the road, against the direction of the traffic, which is why you can hit a jam whose cause is long gone. Keeping a steady gap and avoiding hard braking helps the wave fade.",
-  "sources": ["Sugiyama et al. (2008), 'Traffic jams without bottlenecks', New Journal of Physics 10, 033001"],
-  "twist": "The jam moves backwards: the cars move forward, but the wave travels against them."},
- {"topic": "Why do you feel lighter in a lift that starts going down?",
+  "sources": [
+   "Sugiyama et al. (2008), 'Traffic jams without bottlenecks', New Journal of Physics 10, 033001"
+  ],
+  "twist": "The jam moves backwards: the cars move forward, but the wave travels against them."
+ },
+ {
+  "topic": "Why do you feel lighter in a lift that starts going down?",
   "facts": "Bathroom scales measure the force the floor pushes up on you (the normal force), not your mass. When a lift accelerates downward at a, the floor pushes with m(g − a), so you weigh less on the scale; accelerating upward gives m(g + a), so you weigh more. At constant speed, you weigh exactly your normal weight. g ≈ 9.81 m/s². A lift accelerating at 1 m/s² changes a 70 kg person's scale reading by about 7 kg. If the lift were in free fall (a = g), the scale would read zero: this is how astronauts experience weightlessness while orbiting.",
-  "sources": ["Newton's second law, apparent weight N = m(g ± a)"],
-  "twist": "Astronauts in orbit are not beyond gravity: they are falling all the time, like a lift with no cable."},
- {"topic": "Why do frozen pipes burst?",
+  "sources": [
+   "Newton's second law, apparent weight N = m(g ± a)"
+  ],
+  "twist": "Astronauts in orbit are not beyond gravity: they are falling all the time, like a lift with no cable."
+ },
+ {
+  "topic": "Why do frozen pipes burst?",
   "facts": "Water is unusual: it expands when it freezes. Ice takes up about 9% more volume than the water it came from, which is also why ice floats. Water is densest at about 4 °C. When water freezes inside a closed pipe, the ice pushes the remaining water and builds up enormous pressure between the ice and the closed tap, and that pressure, not the ice itself, usually splits the pipe. Letting a tap drip on very cold nights helps relieve that pressure.",
-  "sources": ["Ice is about 9% less dense than liquid water", "Water's density maximum at ≈ 4 °C"],
-  "twist": "The pipe usually bursts where there is no ice at all, in the water trapped between the ice and the tap."},
- {"topic": "Why does a straw look broken in a glass of water?",
+  "sources": [
+   "Ice is about 9% less dense than liquid water",
+   "Water's density maximum at ≈ 4 °C"
+  ],
+  "twist": "The pipe usually bursts where there is no ice at all, in the water trapped between the ice and the tap."
+ },
+ {
+  "topic": "Why does a straw look broken in a glass of water?",
   "facts": "Light travels more slowly in water than in air (water's refractive index is about 1.33). When light from the underwater part of the straw leaves the water, it changes direction (refraction, Snell's law: n1 sin θ1 = n2 sin θ2). Your brain assumes light travels in straight lines, so it places the underwater part of the straw in the wrong spot, and the straw looks bent at the surface. The same effect makes pools look shallower than they are: roughly 3/4 of their real depth when looking straight down.",
-  "sources": ["Snell's law of refraction", "Refractive index of water ≈ 1.33"],
-  "twist": "A swimming pool that looks 1.5 m deep is really about 2 m deep."},
- {"topic": "Are you breathing Julius Caesar's last breath?",
+  "sources": [
+   "Snell's law of refraction",
+   "Refractive index of water ≈ 1.33"
+  ],
+  "twist": "A swimming pool that looks 1.5 m deep is really about 2 m deep."
+ },
+ {
+  "topic": "Are you breathing Julius Caesar's last breath?",
   "facts": "One breath holds roughly 0.5 litres of air, about 10^22 molecules. Earth's whole atmosphere holds about 10^44 molecules. After 2,000 years, the molecules of Caesar's last breath (44 BC) have mixed throughout the atmosphere. The estimate (popularised by Sam Kean's 2017 book 'Caesar's Last Breath') suggests that each breath you take contains, on average, about one molecule from that final breath. It is an estimate based on mixing and simple ratios, not a measurement.",
-  "sources": ["Sam Kean (2017), Caesar's Last Breath", "Avogadro's number; mass of the atmosphere ≈ 5 × 10^18 kg"],
-  "twist": "The numbers are so huge and so tiny that they cancel out to almost exactly one."}
+  "sources": [
+   "Sam Kean (2017), Caesar's Last Breath",
+   "Avogadro's number; mass of the atmosphere ≈ 5 × 10^18 kg"
+  ],
+  "twist": "The numbers are so huge and so tiny that they cancel out to almost exactly one."
+ },
+ {
+  "topic": "How many times can you fold a piece of paper?",
+  "facts": "Each fold doubles the thickness. In 2002 Britney Gallivan, a US high-school student, folded a single long strip of thin paper (about 1.2 km long) in half 12 times, breaking the old belief that 7 or 8 folds was the limit, and she worked out an equation for the length of paper a given number of folds needs. A 0.1 mm sheet folded 42 times would be about 0.1 mm × 2^42 ≈ 440,000 km thick, farther than the Moon (about 384,000 km). Exponential growth is why the folds become impossible so fast: each fold needs far more paper than the last.",
+  "sources": [
+   "Britney Gallivan (2002), folding paper 12 times",
+   "Thickness after n folds = t × 2^n"
+  ],
+  "twist": "It was a high-school student, not a professional mathematician, who broke the record and found the formula."
+ },
+ {
+  "topic": "Why does a spinning ball curve?",
+  "facts": "A spinning ball drags a thin layer of air around with it. On one side the spin moves with the passing air and on the other side against it, which deflects the airflow and creates a sideways force: the Magnus effect, described by Heinrich Gustav Magnus in 1852. Topspin makes a ball dip, backspin makes it float, sidespin curves it left or right. In 1997 Roberto Carlos scored a famous free kick for Brazil against France from about 35 m that curved far around the wall.",
+  "sources": [
+   "Magnus effect (H. G. Magnus, 1852)",
+   "Roberto Carlos free kick, Tournoi de France, 1997"
+  ],
+  "twist": "The same effect lets a golf ball's backspin keep it in the air longer."
+ },
+ {
+  "topic": "Why does a mirror flip left and right, but not up and down?",
+  "facts": "A flat mirror does not actually swap left and right. It reverses front and back: points on your face are reflected straight through the mirror's surface. We interpret the image as a left-right flip because we imagine turning around to face ourselves, which we do by rotating about a vertical axis. If you lie on your side, the mirror still does not swap your head and feet. Writing appears backwards because we turn the paper around to face the mirror.",
+  "sources": [
+   "Plane-mirror reflection reverses the axis perpendicular to the mirror"
+  ],
+  "twist": "The mirror never flips left and right at all: your brain does."
+ },
+ {
+  "topic": "Why is the sea salty, but rivers are not?",
+  "facts": "Rain is slightly acidic and slowly dissolves minerals from rocks; rivers carry these dissolved salts to the sea. When seawater evaporates, the water leaves but the salt stays behind, so over millions of years the salt has built up. Seawater is on average about 3.5% salt: roughly 35 grams per litre. Underwater hydrothermal vents also add dissolved minerals. River water contains salts too, but in much lower concentrations because it is constantly refreshed.",
+  "sources": [
+   "NOAA / USGS: why the ocean is salty",
+   "Average ocean salinity ≈ 35 g per litre"
+  ],
+  "twist": "Rivers are what make the sea salty: they bring the salt but never take it back."
+ },
+ {
+  "topic": "Why do onions make you cry?",
+  "facts": "Cutting an onion breaks its cells and releases enzymes. One of them, lachrymatory-factor synthase, produces a gas called syn-propanethial-S-oxide. When the gas reaches your eyes it irritates nerves there, and your eyes produce tears to wash it away. Chilling the onion first slows the reaction, and a very sharp knife crushes fewer cells, so less gas is released.",
+  "sources": [
+   "Imai et al. (2002), Nature: an onion enzyme that makes the eyes water"
+  ],
+  "twist": "The gas is the onion's defence against being eaten, and you trigger it with the knife."
+ }
 ]

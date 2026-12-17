@@ -1,0 +1,269 @@
+{
+ "id": "015-caesars-last-breath",
+ "title": "Caesar's Last Breath",
+ "voice": "bm_george",
+ "speed": 0.92,
+ "yt_title": "You just breathed in part of Caesar's last breath 🏛️",
+ "caption": "Breathe in. 🏛️ The maths says one molecule from Julius Caesar's final breath is probably in your lungs right now.",
+ "tags": "#stickwise #science #maths #history #chemistry #didyouknow #shorts",
+ "sources": [
+  "Sam Kean (2017), Caesar's Last Breath",
+  "Avogadro's number; mass of the atmosphere ≈ 5 × 10¹⁸ kg"
+ ],
+ "beats": [
+  {
+   "mode": "COLD_OPEN",
+   "set": "rooftop",
+   "camera": "sky",
+   "cutFlash": true,
+   "vo": "Breathe in.",
+   "actor": {
+    "action": "stand"
+   },
+   "hooks": [
+    {
+     "at": 0.15,
+     "text": "Breathe in."
+    }
+   ],
+   "sky": "day"
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "vo": "In forty-four BC, Julius Caesar took his final breath.",
+   "diagram": {
+    "template": "number",
+    "value": "44 BC",
+    "caption": "Julius Caesar's final breath"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.2,
+      "point"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "rooftop",
+   "camera": "wide",
+   "cutFlash": true,
+   "vo": "Is some of that same air inside your lungs right now?",
+   "actor": {
+    "action": "stand_front"
+   },
+   "hooks": [
+    {
+     "at": 0.45,
+     "text": "Right now?",
+     "gold": true
+    }
+   ],
+   "sky": "sunset"
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "min_dur": 4.6,
+   "flashes": [
+    0.05
+   ],
+   "vo": "The maths says: almost certainly.",
+   "actor": {
+    "action": "stand"
+   },
+   "diagram": {
+    "template": "title",
+    "title": "CAESAR'S LAST BREATH",
+    "subtitle": "a documentary in four chapters"
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter I",
+   "title": "One Breath",
+   "stamp": "½ LITRE",
+   "vo": "One breath holds about half a litre of air: roughly ten to the power of twenty-two molecules.",
+   "diagram": {
+    "template": "compare",
+    "title": "COUNTING MOLECULES",
+    "left": {
+     "label": "one breath",
+     "value": "≈ 10²²",
+     "note": "about half a litre of air",
+     "pose": "stand"
+    },
+    "right": {
+     "label": "the whole atmosphere",
+     "value": "≈ 10⁴⁴",
+     "gold": true,
+     "pose": "walk"
+    },
+    "verdict": "both numbers are gigantic"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "rooftop",
+   "camera": "sky",
+   "chapter": "Chapter I",
+   "title": "One Breath",
+   "stamp": "THE WHOLE SKY",
+   "vo": "The whole atmosphere holds about ten to the power of forty-four molecules. A one, followed by forty-four zeros.",
+   "actor": {
+    "action": "stand"
+   },
+   "sky": "day"
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "The Mixing",
+   "stamp": "2,000 YEARS",
+   "vo": "Over two thousand years, the winds have mixed the molecules of that final breath evenly through the entire atmosphere.",
+   "diagram": {
+    "template": "steps",
+    "title": "WHERE HIS BREATH WENT",
+    "steps": [
+     "he breathes out",
+     "winds mix it for centuries",
+     "spread through all the air"
+    ],
+    "result": "everywhere"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "The Mixing",
+   "stamp": "THE ESTIMATE",
+   "vo": "Each breath you take is a tiny share of the atmosphere. Multiply that share by the molecules in his breath, and you get about one.",
+   "diagram": {
+    "template": "formula",
+    "formula": "10²² × (10²² ÷ 10⁴⁴) ≈ 1",
+    "lines": [
+     "his breath × your share of the air",
+     "= about 1 molecule"
+    ],
+    "note": "an estimate, not a measurement"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.72,
+     "text": "≈ 1",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "CLIMAX",
+   "set": "rooftop",
+   "camera": "wide",
+   "chapter": "Chapter III",
+   "title": "The Answer",
+   "stamp": "ABOUT ONE",
+   "cutFlash": true,
+   "vo": "So, on average, every breath you take contains about one molecule from Caesar's last.",
+   "actor": {
+    "action": "stand_front"
+   },
+   "hooks": [
+    {
+     "at": 0.45,
+     "text": "About one.",
+     "gold": true
+    }
+   ],
+   "sky": "sunset"
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter IV",
+   "title": "The Twist",
+   "stamp": "HUGE × TINY",
+   "vo": "The twist: the numbers are so enormous and so tiny that they cancel out to almost exactly one, and the same is true for almost any breath from long ago.",
+   "diagram": {
+    "template": "number",
+    "value": "≈ 1",
+    "caption": "huge × tiny = almost exactly one"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ]
+    ]
+   },
+   "sting": true
+  },
+  {
+   "mode": "CHAPTER_CARD",
+   "set": "void",
+   "chapter": "Epilogue",
+   "title": "Riddle Solved",
+   "stamp": "NEXT EPISODE ▸",
+   "vo": "Riddle solved. Next time: how many times can you fold a piece of paper?",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ],
+     [
+      4.0,
+      "idle"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "list",
+    "items": [
+     "one breath ≈ 10²² molecules",
+     "the atmosphere ≈ 10⁴⁴",
+     "each breath: ~1 of Caesar's"
+    ],
+    "next": "how many times can you fold a piece of paper?"
+   }
+  }
+ ]
+}

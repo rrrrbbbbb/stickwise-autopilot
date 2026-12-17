@@ -1,0 +1,310 @@
+{
+ "id": "009-edge-of-the-world",
+ "title": "The Edge of the World: how far is the horizon?",
+ "voice": "bm_george",
+ "speed": 0.92,
+ "yt_title": "How far away is the horizon? Closer than you think 🌊",
+ "caption": "That line where the sky meets the sea? 🌊 From a beach it's only about 4.7 km away. Here's the maths.",
+ "tags": "#stickwise #science #maths #earth #horizon #didyouknow #shorts",
+ "sources": [
+  "Horizon distance d = √(2Rh), Earth radius R ≈ 6,371 km"
+ ],
+ "beats": [
+  {
+   "mode": "COLD_OPEN",
+   "set": "pier",
+   "camera": "cold",
+   "cutFlash": true,
+   "vo": "You stand at the edge of the sea and look out.",
+   "actor": {
+    "action": "walk_across"
+   },
+   "hooks": [
+    {
+     "at": 0.1,
+     "text": "The edge."
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "rooftop",
+   "camera": "sky",
+   "cutFlash": true,
+   "vo": "How far away is that line where the sky meets the water?",
+   "actor": {
+    "action": "stand"
+   },
+   "hooks": [
+    {
+     "at": 0.35,
+     "text": "How far?",
+     "gold": true
+    }
+   ],
+   "sky": "day"
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "vo": "From a beach, it's only about four point seven kilometres away. Closer than most people think.",
+   "diagram": {
+    "template": "number",
+    "value": "4.7 km",
+    "caption": "the horizon, seen from a beach"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.2,
+      "point"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "min_dur": 4.6,
+   "flashes": [
+    0.05
+   ],
+   "vo": "And the higher you climb, the less you gain.",
+   "actor": {
+    "action": "stand"
+   },
+   "diagram": {
+    "template": "title",
+    "title": "THE EDGE OF THE WORLD",
+    "subtitle": "a documentary in four chapters"
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter I",
+   "title": "The Curve",
+   "stamp": "R = 6,371 KM",
+   "vo": "Earth is a ball about six thousand three hundred and seventy kilometres in radius. Its surface curves away from you, and your line of sight skims over it.",
+   "diagram": {
+    "template": "steps",
+    "title": "WHY THERE IS A HORIZON",
+    "steps": [
+     "Earth is a ball",
+     "its surface curves away",
+     "your view skims over it"
+    ],
+    "result": "the horizon"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter I",
+   "title": "The Curve",
+   "stamp": "THE RULE",
+   "vo": "Geometry gives a neat rule. The distance in kilometres is about three point five seven times the square root of your eye height in metres.",
+   "diagram": {
+    "template": "formula",
+    "formula": "distance ≈ 3.57 × √height",
+    "lines": [
+     "height in metres → distance in km",
+     "from d = √(2 × R × h)"
+    ],
+    "note": "R = Earth's radius"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.72,
+     "text": "3.57 × √h",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "Higher Up",
+   "stamp": "CLIFF · PLANE",
+   "vo": "From a hundred-metre cliff, you can see about thirty-six kilometres. From a plane at ten thousand metres, about three hundred and fifty-seven.",
+   "diagram": {
+    "template": "bars",
+    "title": "HOW FAR YOU CAN SEE",
+    "subtitle": "ignoring the bending of light",
+    "bars": [
+     {
+      "label": "beach · 1.7 m",
+      "value": 4.7,
+      "unit": "km",
+      "pose": "stand"
+     },
+     {
+      "label": "cliff · 100 m",
+      "value": 36,
+      "display": "≈ 36",
+      "unit": "km",
+      "pose": "walk"
+     },
+     {
+      "label": "plane · 10,000 m",
+      "value": 357,
+      "display": "≈ 357",
+      "unit": "km",
+      "pose": "run",
+      "gold": true
+     }
+    ],
+    "result": "climb high, see far"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "rooftop",
+   "camera": "wide",
+   "chapter": "Chapter II",
+   "title": "Higher Up",
+   "stamp": "18:20 · SUNSET",
+   "vo": "Every step higher widens your view. But there's a catch.",
+   "actor": {
+    "action": "stand_front"
+   },
+   "sky": "sunset"
+  },
+  {
+   "mode": "CLIMAX",
+   "set": "rooftop",
+   "camera": "sky",
+   "chapter": "Chapter III",
+   "title": "The Square Root",
+   "stamp": "DOUBLE THE HEIGHT",
+   "cutFlash": true,
+   "vo": "Double your height, and you do not see twice as far.",
+   "actor": {
+    "action": "stand"
+   },
+   "hooks": [
+    {
+     "at": 0.45,
+     "text": "Twice as far?",
+     "gold": true
+    }
+   ],
+   "sky": "sunset"
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter III",
+   "title": "The Square Root",
+   "stamp": "√2 ≈ 1.41",
+   "vo": "Because of the square root, doubling your height only stretches your view about one point four times.",
+   "diagram": {
+    "template": "compare",
+    "title": "THE SQUARE-ROOT CATCH",
+    "left": {
+     "label": "double your height",
+     "value": "× 2",
+     "pose": "walk"
+    },
+    "right": {
+     "label": "your view grows",
+     "value": "× 1.4",
+     "note": "√2 ≈ 1.41",
+     "gold": true,
+     "pose": "stand"
+    },
+    "verdict": "the square root slows you down"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "pier",
+   "camera": "track",
+   "chapter": "Chapter IV",
+   "title": "The Twist",
+   "stamp": "BENDING LIGHT",
+   "vo": "The twist: the air bends light slightly around the curve of the Earth, so the real horizon is usually a few percent farther than the maths says.",
+   "actor": {
+    "action": "walk_across"
+   },
+   "sting": true,
+   "hooks": [
+    {
+     "at": 0.7,
+     "text": "A bit farther",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "CHAPTER_CARD",
+   "set": "void",
+   "chapter": "Epilogue",
+   "title": "Riddle Solved",
+   "stamp": "NEXT EPISODE ▸",
+   "vo": "Riddle solved. Next time: which supermarket queue is really the fastest?",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ],
+     [
+      4.0,
+      "idle"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "list",
+    "items": [
+     "horizon ≈ 3.57 × √height km",
+     "beach: about 4.7 km",
+     "double height → view × 1.4"
+    ],
+    "next": "which supermarket queue is really fastest?"
+   }
+  }
+ ]
+}

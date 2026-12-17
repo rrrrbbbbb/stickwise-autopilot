@@ -1,0 +1,279 @@
+{
+ "id": "008-coffee-clock",
+ "title": "The Coffee Clock: milk now or later?",
+ "voice": "bm_george",
+ "speed": 0.92,
+ "yt_title": "Milk now or later? Newton has the answer ☕",
+ "caption": "You have to wait 5 minutes before drinking. ☕ Milk now or later? Isaac Newton settled it in 1701.",
+ "tags": "#stickwise #science #physics #coffee #lifehack #didyouknow #shorts",
+ "sources": [
+  "Isaac Newton (1701), law of cooling",
+  "Rate of cooling ∝ temperature difference to the room"
+ ],
+ "beats": [
+  {
+   "mode": "COLD_OPEN",
+   "set": "home",
+   "camera": "kitchen",
+   "cutFlash": true,
+   "vo": "Hot coffee. But you have to wait five minutes.",
+   "actor": {
+    "action": "kitchen"
+   },
+   "hooks": [
+    {
+     "at": 0.15,
+     "text": "5 minutes."
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "study",
+   "camera": "ots",
+   "cutFlash": true,
+   "vo": "Milk now, or milk later?",
+   "actor": {
+    "action": "desk"
+   },
+   "hooks": [
+    {
+     "at": 0.05,
+     "text": "Now?"
+    },
+    {
+     "at": 0.5,
+     "text": "Or later?",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "vo": "The answer comes from a law Isaac Newton published in seventeen-oh-one.",
+   "diagram": {
+    "template": "number",
+    "value": "1701",
+    "caption": "Isaac Newton's law of cooling"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.2,
+      "point"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "min_dur": 4.6,
+   "flashes": [
+    0.05
+   ],
+   "vo": "And it changes how warm your coffee will be.",
+   "actor": {
+    "action": "stand"
+   },
+   "diagram": {
+    "template": "title",
+    "title": "THE COFFEE CLOCK",
+    "subtitle": "a documentary in four chapters"
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter I",
+   "title": "Newton's Rule",
+   "stamp": "HOT COOLS FASTER",
+   "vo": "Newton's law of cooling says a drink loses heat faster when it's much hotter than the room. The bigger the gap, the faster it cools.",
+   "diagram": {
+    "template": "formula",
+    "formula": "cooling rate ∝ (T − T room)",
+    "lines": [
+     "T = coffee temperature",
+     "bigger gap → faster cooling"
+    ],
+    "note": "hot coffee cools fastest"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "home",
+   "camera": "kitchen",
+   "chapter": "Chapter I",
+   "title": "Newton's Rule",
+   "stamp": "08:05 · KITCHEN",
+   "vo": "So imagine coffee at ninety degrees, in a twenty-degree room, and a splash of cold milk.",
+   "actor": {
+    "action": "kitchen"
+   },
+   "callout": {
+    "at": 0.2,
+    "title": "The setup",
+    "lines": [
+     "coffee 90 °C",
+     "room 20 °C",
+     "cold milk from the fridge"
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "Two Choices",
+   "stamp": "THE GAP",
+   "vo": "Add the milk now, and the coffee drops to about seventy-five degrees. Its gap to the room shrinks from seventy degrees to fifty-five.",
+   "diagram": {
+    "template": "compare",
+    "title": "THE TEMPERATURE GAP",
+    "left": {
+     "label": "black coffee",
+     "value": "70 °C gap",
+     "note": "90 °C in a 20 °C room",
+     "pose": "stand"
+    },
+    "right": {
+     "label": "milk added first",
+     "value": "≈ 55 °C gap",
+     "note": "now about 75 °C",
+     "gold": true,
+     "pose": "walk"
+    },
+    "verdict": "smaller gap → slower cooling"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "Two Choices",
+   "stamp": "WAITING",
+   "vo": "With a smaller gap, it loses heat more slowly while you wait. Add the milk at the end instead, and the black coffee has been losing heat at full speed.",
+   "diagram": {
+    "template": "steps",
+    "title": "WHY MILK FIRST WINS",
+    "steps": [
+     "milk lowers the temperature",
+     "the gap to the room shrinks",
+     "heat escapes more slowly"
+    ],
+    "result": "warmer when you drink it"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "CLIMAX",
+   "set": "home",
+   "camera": "kitchen",
+   "chapter": "Chapter III",
+   "title": "The Verdict",
+   "stamp": "MILK FIRST",
+   "cutFlash": true,
+   "vo": "The verdict: if you have to wait, add the milk straight away.",
+   "actor": {
+    "action": "kitchen"
+   },
+   "hooks": [
+    {
+     "at": 0.45,
+     "text": "Milk first.",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter IV",
+   "title": "The Twist",
+   "stamp": "DRINK IT NOW?",
+   "vo": "The twist: if you drink it straight away, it makes no difference at all. Only the waiting matters.",
+   "diagram": {
+    "template": "number",
+    "value": "0 minutes",
+    "caption": "drinking straight away?"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ]
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.72,
+     "text": "No difference",
+     "stat": true,
+     "gold": true
+    }
+   ],
+   "sting": true
+  },
+  {
+   "mode": "CHAPTER_CARD",
+   "set": "void",
+   "chapter": "Epilogue",
+   "title": "Riddle Solved",
+   "stamp": "NEXT EPISODE ▸",
+   "vo": "Riddle solved. Next time: how far away is the horizon?",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ],
+     [
+      4.0,
+      "idle"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "list",
+    "items": [
+     "hot drinks cool fastest",
+     "waiting? milk first",
+     "drinking now? it doesn't matter"
+    ],
+    "next": "how far away is the horizon?"
+   }
+  }
+ ]
+}

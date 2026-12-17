@@ -1,0 +1,308 @@
+{
+ "id": "013-burst-pipe",
+ "title": "The Burst Pipe: why frozen pipes split",
+ "voice": "bm_george",
+ "speed": 0.92,
+ "yt_title": "Why frozen pipes burst where there's NO ice ❄️",
+ "caption": "Water does something almost no other liquid does. ❄️ And the pipe usually splits where you'd never guess.",
+ "tags": "#stickwise #science #physics #water #winter #lifehack #shorts",
+ "sources": [
+  "Ice is about 9% less dense than liquid water",
+  "Water is densest at about 4 °C"
+ ],
+ "beats": [
+  {
+   "mode": "COLD_OPEN",
+   "set": "rooftop",
+   "camera": "wide",
+   "cutFlash": true,
+   "vo": "A freezing winter night.",
+   "actor": {
+    "action": "stand_front"
+   },
+   "hooks": [
+    {
+     "at": 0.15,
+     "text": "−10 °C"
+    }
+   ],
+   "sky": "night"
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "home",
+   "camera": "shower",
+   "cutFlash": true,
+   "vo": "By morning, a pipe has split open.",
+   "actor": {
+    "action": "shower",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.5,
+      "shock_recoil"
+     ]
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.4,
+     "text": "Crack.",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "vo": "The cause: water grows by about nine percent when it freezes.",
+   "diagram": {
+    "template": "number",
+    "value": "9%",
+    "caption": "how much water grows when it freezes"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.2,
+      "point"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "min_dur": 4.6,
+   "flashes": [
+    0.05
+   ],
+   "vo": "But the pipe usually splits somewhere surprising.",
+   "actor": {
+    "action": "stand"
+   },
+   "diagram": {
+    "template": "title",
+    "title": "THE BURST PIPE",
+    "subtitle": "a documentary in four chapters"
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter I",
+   "title": "Strange Water",
+   "stamp": "ICE FLOATS",
+   "vo": "Most liquids shrink when they freeze. Water does the opposite. Ice takes up about nine percent more space, which is why ice floats.",
+   "diagram": {
+    "template": "compare",
+    "title": "FREEZING",
+    "left": {
+     "label": "most liquids",
+     "value": "shrink",
+     "note": "when they freeze",
+     "pose": "stand"
+    },
+    "right": {
+     "label": "water",
+     "value": "+ 9%",
+     "note": "expands when it freezes",
+     "gold": true,
+     "pose": "walk"
+    },
+    "verdict": "that's why ice floats"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.72,
+     "text": "+9%",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter I",
+   "title": "Strange Water",
+   "stamp": "4 °C",
+   "vo": "Water is actually densest at about four degrees Celsius. Colder than that, it starts to expand.",
+   "diagram": {
+    "template": "formula",
+    "formula": "densest water: 4 °C",
+    "lines": [
+     "colder than 4 °C → water expands",
+     "freezing → about 9% bigger"
+    ],
+    "note": "lakes freeze from the top down"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "home",
+   "camera": "kitchen",
+   "chapter": "Chapter II",
+   "title": "The Trap",
+   "stamp": "CLOSED PIPE",
+   "vo": "Inside a pipe, the growing ice has nowhere to go.",
+   "actor": {
+    "action": "kitchen"
+   },
+   "callout": {
+    "at": 0.2,
+    "title": "In a closed pipe",
+    "lines": [
+     "ice forms in the coldest spot",
+     "water trapped behind it",
+     "nowhere to escape"
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "The Trap",
+   "stamp": "PRESSURE",
+   "vo": "The ice forms a plug. Water is trapped between the ice and the closed tap, and as more ice grows, the pressure on that water climbs.",
+   "diagram": {
+    "template": "steps",
+    "title": "HOW THE PIPE BURSTS",
+    "steps": [
+     "ice plugs the pipe",
+     "water trapped by the tap",
+     "pressure builds"
+    ],
+    "result": "the pipe splits"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "CLIMAX",
+   "set": "street",
+   "camera": "climax",
+   "chapter": "Chapter III",
+   "title": "The Break",
+   "stamp": "PRESSURE",
+   "cutFlash": true,
+   "vo": "Until finally, the pipe gives way.",
+   "actor": {
+    "action": "run_across"
+   },
+   "hooks": [
+    {
+     "at": 0.45,
+     "text": "Pressure.",
+     "gold": true
+    }
+   ],
+   "flashes": [
+    2.0
+   ]
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter IV",
+   "title": "The Twist",
+   "stamp": "NO ICE THERE",
+   "vo": "The twist: the pipe usually bursts where there is no ice at all, in the trapped water between the ice and the tap.",
+   "diagram": {
+    "template": "number",
+    "value": "no ice here",
+    "caption": "where the pipe usually splits"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ]
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.72,
+     "text": "No ice there",
+     "stat": true,
+     "gold": true
+    }
+   ],
+   "sting": true
+  },
+  {
+   "set": "home",
+   "camera": "kitchen",
+   "chapter": "Chapter IV",
+   "title": "The Twist",
+   "stamp": "DRIP, DRIP",
+   "vo": "That's why letting a tap drip on very cold nights helps. It gives the pressure somewhere to escape.",
+   "actor": {
+    "action": "kitchen"
+   }
+  },
+  {
+   "mode": "CHAPTER_CARD",
+   "set": "void",
+   "chapter": "Epilogue",
+   "title": "Riddle Solved",
+   "stamp": "NEXT EPISODE ▸",
+   "vo": "Riddle solved. Next time: why does a straw look broken in a glass of water?",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ],
+     [
+      4.0,
+      "idle"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "list",
+    "items": [
+     "water grows ~9% as ice",
+     "trapped water builds pressure",
+     "a dripping tap relieves it"
+    ],
+    "next": "why does a straw look broken in water?"
+   }
+  }
+ ]
+}

@@ -1,0 +1,282 @@
+{
+ "id": "010-queue-trap",
+ "title": "The Queue Trap: why the other line is always faster",
+ "voice": "bm_george",
+ "speed": 0.92,
+ "yt_title": "Why the OTHER queue is always faster (maths) 🛒",
+ "caption": "You pick the shortest queue… and it stalls. 🛒 With 3 queues, your odds are only 1 in 3. Here's the fix.",
+ "tags": "#stickwise #maths #probability #queue #lifehack #didyouknow #shorts",
+ "sources": [
+  "J. D. C. Little (1961), A proof for the queuing formula L = λW, Operations Research"
+ ],
+ "beats": [
+  {
+   "mode": "COLD_OPEN",
+   "set": "street",
+   "camera": "cold",
+   "cutFlash": true,
+   "vo": "Three tills. Three queues.",
+   "actor": {
+    "action": "walk_across"
+   },
+   "hooks": [
+    {
+     "at": 0.15,
+     "text": "Pick one."
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "street",
+   "camera": "macro",
+   "cutFlash": true,
+   "vo": "You pick the shortest one.",
+   "actor": {
+    "action": "stand"
+   },
+   "hooks": [
+    {
+     "at": 0.15,
+     "text": "Shortest?",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "vo": "But with three queues, your chance of being in the fastest one is just one in three.",
+   "diagram": {
+    "template": "number",
+    "value": "1 in 3",
+    "caption": "chance your queue is the fastest"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.2,
+      "point"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "min_dur": 4.6,
+   "flashes": [
+    0.05
+   ],
+   "vo": "Here's why the other queue always seems faster.",
+   "actor": {
+    "action": "stand"
+   },
+   "diagram": {
+    "template": "title",
+    "title": "THE QUEUE TRAP",
+    "subtitle": "a documentary in four chapters"
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter I",
+   "title": "Bad Luck?",
+   "stamp": "THREE LINES",
+   "vo": "In separate queues, one slow customer, a price check or a card that won't work, stops everyone behind them.",
+   "diagram": {
+    "template": "steps",
+    "title": "WHY YOUR LINE STALLS",
+    "steps": [
+     "one slow payment",
+     "everyone behind waits",
+     "other lines keep moving"
+    ],
+    "result": "your line falls behind"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "street",
+   "camera": "wide",
+   "chapter": "Chapter I",
+   "title": "Bad Luck?",
+   "stamp": "17:40 · RUSH HOUR",
+   "vo": "And with three lines, the odds are two in three that another line beats yours.",
+   "actor": {
+    "action": "stand"
+   },
+   "callout": {
+    "at": 0.2,
+    "title": "Three queues",
+    "lines": [
+     "yours fastest: 1 in 3",
+     "another faster: 2 in 3"
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "One Line",
+   "stamp": "THE SNAKE QUEUE",
+   "vo": "Many banks and airports use one snaking queue that feeds every counter. Whoever is next goes to the next free till.",
+   "diagram": {
+    "template": "compare",
+    "title": "THE BETTER SYSTEM",
+    "left": {
+     "label": "three separate queues",
+     "value": "luck",
+     "note": "stuck behind slow payments",
+     "pose": "stand"
+    },
+    "right": {
+     "label": "one shared queue",
+     "value": "fair",
+     "note": "next free till",
+     "gold": true,
+     "pose": "walk"
+    },
+    "verdict": "banks and airports use one line"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "One Line",
+   "stamp": "LITTLE'S LAW",
+   "vo": "Queue scientists use Little's Law: the number of people waiting equals the arrival rate times the average wait.",
+   "diagram": {
+    "template": "formula",
+    "formula": "L = λ × W",
+    "lines": [
+     "L = people waiting",
+     "λ = arrivals per minute",
+     "W = average wait"
+    ],
+    "note": "Little's Law · John Little, 1961"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.72,
+     "text": "L = λW",
+     "stat": true,
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "CLIMAX",
+   "set": "street",
+   "camera": "climax",
+   "chapter": "Chapter III",
+   "title": "The Verdict",
+   "stamp": "NO MORE STUCK",
+   "cutFlash": true,
+   "vo": "With one shared line, nobody gets stuck behind a single slow payment.",
+   "actor": {
+    "action": "run_across"
+   },
+   "hooks": [
+    {
+     "at": 0.45,
+     "text": "No more stuck.",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter IV",
+   "title": "The Twist",
+   "stamp": "FAIR, NOT FASTER",
+   "vo": "The twist: a single queue doesn't make the average wait shorter. It makes it fair and predictable. Nobody gets the unlucky line.",
+   "diagram": {
+    "template": "number",
+    "value": "same average",
+    "caption": "but no unlucky line"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ]
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.72,
+     "text": "Fair, not faster",
+     "stat": true,
+     "gold": true
+    }
+   ],
+   "sting": true
+  },
+  {
+   "mode": "CHAPTER_CARD",
+   "set": "void",
+   "chapter": "Epilogue",
+   "title": "Riddle Solved",
+   "stamp": "NEXT EPISODE ▸",
+   "vo": "Riddle solved. Next time: why do traffic jams appear out of nowhere?",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ],
+     [
+      4.0,
+      "idle"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "list",
+    "items": [
+     "3 queues: 1 in 3 to be fastest",
+     "one shared line is fairest",
+     "Little's Law: L = λW"
+    ],
+    "next": "why do traffic jams appear out of nowhere?"
+   }
+  }
+ ]
+}

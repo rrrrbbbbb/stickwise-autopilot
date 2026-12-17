@@ -1,0 +1,294 @@
+{
+ "id": "014-broken-straw",
+ "title": "The Broken Straw: why water bends light",
+ "voice": "bm_george",
+ "speed": 0.92,
+ "yt_title": "Why a straw looks BROKEN in water (and pools lie) 🥤",
+ "caption": "Put a straw in water and it snaps in two. 🥤 Same reason a pool is deeper than it looks.",
+ "tags": "#stickwise #science #physics #light #optics #didyouknow #shorts",
+ "sources": [
+  "Snell's law of refraction",
+  "Refractive index of water ≈ 1.33"
+ ],
+ "beats": [
+  {
+   "mode": "COLD_OPEN",
+   "set": "home",
+   "camera": "kitchen",
+   "cutFlash": true,
+   "vo": "Put a straw in a glass of water.",
+   "actor": {
+    "action": "kitchen"
+   },
+   "hooks": [
+    {
+     "at": 0.15,
+     "text": "Look."
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "home",
+   "camera": "wide",
+   "cutFlash": true,
+   "vo": "It looks snapped in two.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "inspect_prop"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 0.4,
+      "type": "?"
+     }
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.2,
+     "text": "Broken?",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "vo": "The trick is hidden in one number: one point three three.",
+   "diagram": {
+    "template": "number",
+    "value": "1.33",
+    "caption": "the number that bends light"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      1.2,
+      "point"
+     ]
+    ]
+   }
+  },
+  {
+   "mode": "COLD_OPEN",
+   "set": "void",
+   "cutFlash": true,
+   "min_dur": 4.6,
+   "flashes": [
+    0.05
+   ],
+   "vo": "And the same trick makes swimming pools lie to you.",
+   "actor": {
+    "action": "stand"
+   },
+   "diagram": {
+    "template": "title",
+    "title": "THE BROKEN STRAW",
+    "subtitle": "a documentary in four chapters"
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter I",
+   "title": "Slow Light",
+   "stamp": "n = 1.33",
+   "vo": "Light travels about a third more slowly in water than in air. Water's refractive index is about one point three three.",
+   "diagram": {
+    "template": "compare",
+    "title": "LIGHT SLOWS DOWN",
+    "left": {
+     "label": "light in air",
+     "value": "300,000 km/s",
+     "pose": "run"
+    },
+    "right": {
+     "label": "light in water",
+     "value": "≈ 225,000 km/s",
+     "note": "1.33 times slower",
+     "gold": true,
+     "pose": "walk"
+    },
+    "verdict": "water slows light down"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter I",
+   "title": "Slow Light",
+   "stamp": "REFRACTION",
+   "vo": "When light crosses from water into air, it speeds up and changes direction. That bend is called refraction.",
+   "diagram": {
+    "template": "steps",
+    "title": "WHY IT BENDS",
+    "steps": [
+     "light leaves the water",
+     "it changes speed",
+     "so it changes direction"
+    ],
+    "result": "refraction"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter II",
+   "title": "The Brain's Mistake",
+   "stamp": "SNELL'S LAW",
+   "vo": "Snell's law describes exactly how much it bends.",
+   "diagram": {
+    "template": "formula",
+    "formula": "n₁ sin θ₁ = n₂ sin θ₂",
+    "lines": [
+     "Snell's law",
+     "water n = 1.33 · air n = 1.00"
+    ],
+    "note": "light bends at the surface"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   }
+  },
+  {
+   "set": "home",
+   "camera": "wide",
+   "chapter": "Chapter II",
+   "title": "The Brain's Mistake",
+   "stamp": "STRAIGHT LINES",
+   "vo": "But your brain assumes light always travels in straight lines, so it places the underwater part of the straw in the wrong spot.",
+   "actor": {
+    "action": "stand"
+   }
+  },
+  {
+   "mode": "CLIMAX",
+   "set": "pier",
+   "camera": "track",
+   "chapter": "Chapter III",
+   "title": "The Illusion",
+   "stamp": "WATER LIES",
+   "cutFlash": true,
+   "vo": "The straw isn't broken. Your brain has been fooled.",
+   "actor": {
+    "action": "run_across"
+   },
+   "hooks": [
+    {
+     "at": 0.45,
+     "text": "Water lies.",
+     "gold": true
+    }
+   ]
+  },
+  {
+   "set": "void",
+   "chapter": "Chapter IV",
+   "title": "The Twist",
+   "stamp": "POOL DEPTH",
+   "vo": "The twist: the same effect makes pools look shallower than they are. A pool that looks one and a half metres deep is really about two metres.",
+   "diagram": {
+    "template": "bars",
+    "title": "HOW DEEP IS THE POOL?",
+    "subtitle": "looking straight down",
+    "bars": [
+     {
+      "label": "how deep it looks",
+      "value": 1.5,
+      "unit": "m",
+      "pose": "stand"
+     },
+     {
+      "label": "how deep it really is",
+      "value": 2.0,
+      "display": "≈ 2",
+      "unit": "m",
+      "pose": "run",
+      "gold": true
+     }
+    ],
+    "result": "real depth ≈ looks × 1.33"
+   },
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "hooks": [
+    {
+     "at": 0.72,
+     "text": "Deeper than it looks",
+     "stat": true,
+     "gold": true
+    }
+   ],
+   "sting": true
+  },
+  {
+   "mode": "CHAPTER_CARD",
+   "set": "void",
+   "chapter": "Epilogue",
+   "title": "Riddle Solved",
+   "stamp": "NEXT EPISODE ▸",
+   "vo": "Riddle solved. Next time: are you breathing Julius Caesar's last breath?",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ],
+     [
+      4.0,
+      "idle"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "list",
+    "items": [
+     "light slows down in water",
+     "it bends at the surface",
+     "pools look about ¾ as deep"
+    ],
+    "next": "are you breathing Julius Caesar's last breath?"
+   }
+  }
+ ]
+}
