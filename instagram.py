@@ -18,14 +18,15 @@ def _account(version):
     me = requests.get(f'{g}/me', params={'fields': 'user_id,username', 'access_token': tok}, timeout=60).json()
     if 'error' not in me:
         return g, ig or str(me.get('user_id') or me.get('id')), tok
+    ig_err = me['error'].get('message', '')
     g = f'https://graph.facebook.com/{version}'
     if not ig:
         pages = requests.get(f'{g}/me/accounts', params={'fields': 'name,instagram_business_account{id,username}', 'access_token': tok}, timeout=60).json()
-        if 'error' in pages: raise RuntimeError(f"instagram token problem: {pages['error'].get('message')}")
+        if 'error' in pages: raise RuntimeError(f"instagram token problem. Instagram says: {ig_err} | Facebook says: {pages['error'].get('message')} | token starts with {tok[:4]}, length {len(tok)}")
         found = [p['instagram_business_account'] for p in pages.get('data', []) if p.get('instagram_business_account')]
         want = os.environ.get('IG_USERNAME', '').strip().lstrip('@').lower()
         pick = next((a for a in found if want and a.get('username', '').lower() == want), found[0] if found else None)
-        if not pick: raise RuntimeError('this token has no Instagram professional account linked to a Facebook Page; make an Instagram Login token instead (SETUP.md)')
+        if not pick: raise RuntimeError(f'Instagram rejected the token ({ig_err}); as a Facebook token it has no linked Instagram account. Token starts with {tok[:4]}, length {len(tok)}')
         ig = pick['id']
     return g, ig, tok
 
