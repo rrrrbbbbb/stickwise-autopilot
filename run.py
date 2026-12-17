@@ -69,7 +69,7 @@ def main():
         return
     state_path = f'{ROOT}/posted.json'; state = json.load(open(state_path))
     eps = load_episodes(); done = {p['id'] for p in state['posted'] if p.get('youtube') or p.get('instagram')}
-    retry = [p['id'] for p in state['posted'] if p.get('youtube') and not p.get('instagram') and p.get('instagram_error')]
+    retry = [p['id'] for p in state['posted'] if p.get('youtube') and not p.get('instagram') and p.get('instagram_error') and p.get('ig_attempts', 1) < 2]  # retry Instagram once, then move on
     if a.test:
         ep = json.load(open(a.test, encoding='utf-8')); ep['_file'] = a.test
     elif a.episode:
@@ -134,6 +134,7 @@ def main():
             rec['youtube_error'] = str(e)[:300]; traceback.print_exc()
     else:
         log('   youtube: skipped (off in config or secrets not set)')
+    if prev.get('instagram_error'): rec['ig_attempts'] = prev.get('ig_attempts', 1) + 1
     if prev.get('instagram'):
         rec['instagram'] = prev['instagram']
     elif CFG.get('post_instagram') and instagram.configured():
