@@ -12,8 +12,8 @@ def _lp(x, hi, lo=0):
     m[f < lo] = 0; m[f > hi] = np.exp(-(f[f > hi] - hi) / (hi * 0.5)); return np.fft.irfft(X * m, len(x))
 
 
-def make(beats, vo_clips, vo_offsets, out_wav, seed=11):
-    rng = np.random.default_rng(seed)
+def make(beats, vo_clips, vo_offsets, out_wav, seed=11, style='cinematic'):
+    rng = np.random.default_rng(seed); beat_music = style in ('phonk', 'lofi')
     total = beats[-1]['start'] + beats[-1]['dur']; N = int(total * SR)
     L = np.zeros(N); R = np.zeros(N); M = np.zeros(N)
 
@@ -83,24 +83,24 @@ def make(beats, vo_clips, vo_offsets, out_wav, seed=11):
         if b.get('cutFlash'): add(M, boom(g=0.7), b['start'])
         for f in b.get('flashes', []):
             th = thunder(); add(L, th, b['start'] + f + 0.28); add(R, th, b['start'] + f + 0.29)
-        if b['mode'] == 'CLIMAX':
+        if b['mode'] == 'CLIMAX' and not beat_music:
             x = b['start']
             while x < b['start'] + b['dur'] - 0.2: add(M, kick() * 0.8, x); add(M, tick(), x + 0.25, 1.2); x += 0.5
             for h in b.get('hooks', []): add(M, boom(g=1.0), b['start'] + h['t'])
         if b.get('sting'):
             add(M, chord([103.8, 110, 155.6, 233], 3.5, att=0.05, rel=3, bright=5) * 1.4, b['start'])
-    # pads per chapter (minor colours), ticks under chalk diagrams
+    # pads per chapter (minor colours), ticks under chalk diagrams (cinematic style only)
     pads = [[110, 130.8, 164.8], [98, 116.5, 146.8], [87.3, 110, 130.8], [103.8, 123.5, 155.6], [92.5, 110, 138.6]]
     body = [b for b in beats if b['mode'] not in ('COLD_OPEN', 'CLIMAX')]
     groups = []
     for b in body:
         if groups and groups[-1][0] == b.get('chapter') and abs(groups[-1][2] - b['start']) < 0.01: groups[-1][2] = b['start'] + b['dur']
         else: groups.append([b.get('chapter'), b['start'], b['start'] + b['dur']])
-    for gi, (ch, a, z) in enumerate(groups[:-1] if len(groups) > 1 else groups):
+    for gi, (ch, a, z) in enumerate([] if beat_music else (groups[:-1] if len(groups) > 1 else groups)):
         add(M, chord(pads[gi % len(pads)], z - a + 0.5, att=2, rel=2) * 0.9, a)
-    if len(groups) > 1:
+    if len(groups) > 1 and not beat_music:
         a, z = groups[-1][1], groups[-1][2]; add(M, chord([110, 138.6, 164.8, 220], z - a, att=1.2, rel=3) * 1.2, a)
-    for b in body:
+    for b in ([] if beat_music else body):
         if b['set'] == 'void':
             x = b['start']
             while x < b['start'] + b['dur'] - 0.1: add(M, tick(), x, 0.9 if int((x - b['start']) * 2) % 4 == 0 else 0.5); x += 0.5
@@ -110,6 +110,13 @@ def make(beats, vo_clips, vo_offsets, out_wav, seed=11):
     vo *= 0.92 / (np.abs(vo).max() + 1e-9)
     act = np.convolve((np.abs(vo) > 0.015).astype(float), np.ones(int(0.25 * SR)) / (0.25 * SR), 'same'); duck = 1 - 0.5 * np.clip(act * 3, 0, 1)
     M = M / (np.abs(M).max() + 1e-9) * 0.55
+    if beat_music:
+        import music
+        mus = music.make(style, beats, total, seed)
+        if mus is not None:
+            mus = mus[:N] if len(mus) >= N else np.pad(mus, (0, N - len(mus)))
+            duck_m = 1 - 0.62 * np.clip(act * 3, 0, 1)            # music dips further under the narrator
+            M = M + mus * 0.5 * duck_m / np.maximum(duck, 1e-3)    # (the general duck is applied below)
     L = (L + M) * duck + vo; R = (R + M) * duck + vo
     fade = np.ones(N); fo = int(1.5 * SR); fade[-fo:] = np.linspace(1, 0, fo)
     mix = np.stack([L * fade, R * fade], 1); mix = np.tanh(mix * 1.1 / (np.abs(mix).max() + 1e-9)) * 0.97

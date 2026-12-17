@@ -2,7 +2,7 @@
 python run.py [--episode ID] [--dry-run] [--offline] [--size 1080x1920]"""
 import argparse, datetime, glob, json, os, shutil, subprocess, sys, traceback
 ROOT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ROOT)
-import voice, film, score, writer, youtube, instagram
+import voice, film, score, writer, youtube, instagram, music
 
 log = lambda *a: print(*a, flush=True)
 MIN_DUR = {'COLD_OPEN': 2.2, 'CHAPTER_CARD': 6.0}
@@ -38,7 +38,9 @@ def make_video(ep, work, size, offline, log):
     log(f'2/4 filming {size} (about 1 minute of rendering per 3 seconds of video on GitHub)')
     raw, beats = film.render(ROOT, rel, f'{work}/picture.mp4', size, log)
     log('3/4 score')
-    wav = score.make(beats, clips, offs, f'{work}/score.wav')
+    style = music.pick(ep.get('music') or CFG.get('music_style', 'rotate'), ep['id'])
+    log(f'   music: {style}')
+    wav = score.make(beats, clips, offs, f'{work}/score.wav', style=style)
     final = f'{work}/{ep["id"]}-{size}.mp4'
     # one clean final encode in Instagram's Reels spec (H.264 High, 30 fps, closed GOP every 2 s, AAC 128k 48 kHz, faststart);
     # the joined scene files alone are fine for YouTube but Instagram's processor can reject them
