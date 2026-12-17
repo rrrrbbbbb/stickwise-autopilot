@@ -40,8 +40,12 @@ def make_video(ep, work, size, offline, log):
     log('3/4 score')
     wav = score.make(beats, clips, offs, f'{work}/score.wav')
     final = f'{work}/{ep["id"]}-{size}.mp4'
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
-                    '-shortest', '-movflags', '+faststart', final], check=True)
+    # one clean final encode in Instagram's Reels spec (H.264 High, 30 fps, closed GOP every 2 s, AAC 128k 48 kHz, faststart);
+    # the joined scene files alone are fine for YouTube but Instagram's processor can reject them
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-i', wav, '-map', '0:v', '-map', '1:a',
+                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-profile:v', 'high', '-level', '4.1', '-pix_fmt', 'yuv420p',
+                    '-r', '30', '-g', '60', '-keyint_min', '60', '-sc_threshold', '0', '-maxrate', '12M', '-bufsize', '24M',
+                    '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '2', '-shortest', '-movflags', '+faststart', final], check=True)
     log(f'   video ready: {final} ({os.path.getsize(final) / 1e6:.1f} MB)')
     return final, total
 
