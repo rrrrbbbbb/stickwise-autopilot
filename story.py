@@ -6,14 +6,14 @@ FONT = next((f for f in ['/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
                          '/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf'] if os.path.exists(f)), None)
 
 
-def make(video, out, handle='@stickwissee', hook_seconds=14.0, card_seconds=3.0):
+def make(video, out, handle='@stickwissee', name='Stickwise', hook_seconds=14.0, card_seconds=3.0):
     T = hook_seconds + card_seconds
     on = f"enable='gte(t,{hook_seconds})'"
     esc = lambda s: s.replace(':', r'\:').replace("'", r"\'")
     text = []
     if FONT:
-        for line, y, size in (('THE ANSWER IS IN', 0.40, 74), ('OUR NEW REEL', 0.46, 92), (handle, 0.56, 64)):
-            text.append(f"drawtext=fontfile={FONT}:text='{esc(line)}':fontcolor=white:fontsize={size}:x=(w-text_w)/2:y=h*{y}:"
+        for line, y, size, col in ((name.upper(), 0.30, 120, '0xF2C14E'), ('THE ANSWER IS IN', 0.43, 70, 'white'), ('OUR NEW REEL', 0.49, 88, 'white'), (handle, 0.59, 62, 'white')):
+            text.append(f"drawtext=fontfile={FONT}:text='{esc(line)}':fontcolor={col}:fontsize={size}:x=(w-text_w)/2:y=h*{y}:"
                         f"shadowcolor=black@0.8:shadowx=3:shadowy=3:{on}")
     vf = ','.join([f'trim=0:{hook_seconds}', 'setpts=PTS-STARTPTS', f'tpad=stop_mode=clone:stop_duration={card_seconds}',
                    f"drawbox=x=0:y=0:w=iw:h=ih:color=black@0.86:t=fill:{on}", *text, f'fade=t=out:st={T - 0.4}:d=0.4', 'format=yuv420p'])
