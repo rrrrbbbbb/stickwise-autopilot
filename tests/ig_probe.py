@@ -5,8 +5,11 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import instagram
 V = 'v25.0'
 clip = '/tmp/probe.mp4'
+SEC = os.environ.get('PROBE_SECONDS', '5')
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'testsrc2=size=1080x1920:rate=30', '-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=48000',
-                '-t', '5', '-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', clip], check=True)
+                '-t', SEC, '-vf', 'noise=alls=40:allf=t', '-c:v', 'libx264', '-preset', 'veryfast', '-b:v', '4M', '-maxrate', '6M', '-bufsize', '12M', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
+                '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-movflags', '+faststart', clip], check=True)
+print('clip MB:', round(os.path.getsize(clip) / 1e6, 1))
 g, ig, tok = instagram._account(V)
 print('host:', g, '| account id:', ig, '| token starts:', tok[:4])
 
