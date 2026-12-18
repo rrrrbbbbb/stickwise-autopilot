@@ -18,6 +18,10 @@ on:
         description: 'Only test the YouTube/Instagram connections (1 minute)'
         type: boolean
         default: false
+      ig_probe:
+        description: 'Instagram upload test (uploads a 5 s test clip, never publishes)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -75,6 +79,7 @@ jobs:
           if [ -n "${{ inputs.episode }}" ]; then ARGS="$ARGS --episode ${{ inputs.episode }}"; fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ "${{ inputs.check_only }}" = "true" ]; then ARGS="--check"; fi
+          if [ "${{ inputs.ig_probe }}" = "true" ]; then PROBE_URL="https://raw.githubusercontent.com/${{ github.repository }}/media/probe.mp4" python tests/ig_probe.py; exit 0; fi
           python run.py $ARGS
 
       - name: Keep a copy of the video (7 days)
