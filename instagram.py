@@ -1,7 +1,7 @@
 """Instagram Reels via the official Graph API (Instagram API with Facebook Login), uploading the local file with the
-resumable upload on rupload.facebook.com. Needs secrets IG_USER_ID (the Instagram professional account id) and
+a link on the repo's media branch (direct upload as fallback). Needs secrets IG_USER_ID (the Instagram professional account id) and
 IG_ACCESS_TOKEN (a long-lived token with instagram_basic + instagram_content_publish)."""
-import os, time
+import os, re, time, subprocess
 import requests
 
 
@@ -39,34 +39,62 @@ def check(version='v25.0'):
     return me.get('username') or me
 
 
+def host_video(video, log=print):
+    """Instagram's direct upload refuses full-size videos (ProcessingFailedError), but it happily fetches them from a link.
+    The finished video is put on the repo's 'media' branch (one commit, overwritten every time, so the repo never grows)
+    and Instagram downloads it from raw.githubusercontent.com."""
+    repo = os.environ.get('GITHUB_REPOSITORY')
+    if not repo: return None
+    name = re.sub(r'[^A-Za-z0-9._-]', '-', os.path.basename(video))
+    git = lambda *a, **k: subprocess.run(['git', *a], check=True, capture_output=True, text=True, **k).stdout.strip()
+    blob = git('hash-object', '-w', video)
+    tree = git('mktree', input=f'100644 blob {blob}\t{name}\n')
+    commit = git('-c', 'user.name=stickwise-autopilot', '-c', 'user.email=autopilot@users.noreply.github.com', 'commit-tree', tree, '-m', f'media: {name}')
+    git('push', '-f', 'origin', f'{commit}:refs/heads/media')
+    url = f'https://raw.githubusercontent.com/{repo}/media/{name}'
+    for _ in range(12):  # wait until the file is reachable
+        try:
+            if requests.head(url, timeout=30).status_code == 200: break
+        except requests.RequestException: pass
+        time.sleep(5)
+    log(f'  instagram: video hosted for Instagram at {url}')
+    return url
+
+
 def upload(video, caption, version='v25.0', ai=True, log=print):
-    """Instagram's upload server sometimes answers ProcessingFailedError on the first try; a fresh attempt usually works."""
+    """Preferred: Instagram fetches the video from a link (works for any size). Fallback: direct upload."""
+    try:
+        url = host_video(video, log)
+    except Exception as e:
+        log(f'  instagram: could not host the video ({str(e)[:120]}), using direct upload'); url = None
     last = None
     for attempt in range(3):
         try:
-            return _upload_once(video, caption, version, ai, log)
+            return _upload_once(video, caption, version, ai, log, url)
         except RuntimeError as e:
             last = e
-            if 'ProcessingFailedError' not in str(e) and 'upload failed' not in str(e): raise
+            if not any(k in str(e) for k in ('ProcessingFailedError', 'upload failed', 'processing failed', 'timed out')): raise
             log(f'  instagram: attempt {attempt + 1} failed ({str(e)[:80]}), retrying in 30 s'); time.sleep(30)
     raise last
 
 
-def _upload_once(video, caption, version='v25.0', ai=True, log=print):
+def _upload_once(video, caption, version='v25.0', ai=True, log=print, url=None):
     g, ig, tok = _account(version)
-    data = {'media_type': 'REELS', 'upload_type': 'resumable', 'caption': caption[:2150], 'share_to_feed': 'true', 'access_token': tok}
+    data = {'media_type': 'REELS', 'caption': caption[:2150], 'share_to_feed': 'true', 'access_token': tok}
+    data.update({'video_url': url} if url else {'upload_type': 'resumable'})
     if ai: data['is_ai_generated'] = 'true'
     r = requests.post(f'{g}/{ig}/media', data=data, timeout=60)
     if r.status_code != 200 and ai:  # older API versions may not know is_ai_generated
         data.pop('is_ai_generated'); r = requests.post(f'{g}/{ig}/media', data=data, timeout=60)
     if r.status_code != 200: raise RuntimeError(f'instagram create failed: HTTP {r.status_code} {r.text[:400]}')
     cid = r.json()['id']
-    uri = r.json().get('uri') or f'https://rupload.facebook.com/ig-api-upload/{version}/{cid}'
-    size = os.path.getsize(video)
-    with open(video, 'rb') as fh:
-        u = requests.post(uri, headers={'Authorization': f'OAuth {tok}', 'offset': '0', 'file_size': str(size)}, data=fh, timeout=600)
-    if u.status_code != 200: raise RuntimeError(f'instagram upload failed: HTTP {u.status_code} {u.text[:400]}')
-    log('  instagram: video uploaded, processing...')
+    if not url:
+        uri = r.json().get('uri') or f'https://rupload.facebook.com/ig-api-upload/{version}/{cid}'
+        size = os.path.getsize(video)
+        with open(video, 'rb') as fh:
+            u = requests.post(uri, headers={'Authorization': f'OAuth {tok}', 'offset': '0', 'file_size': str(size)}, data=fh, timeout=600)
+        if u.status_code != 200: raise RuntimeError(f'instagram upload failed: HTTP {u.status_code} {u.text[:400]}')
+    log('  instagram: video sent, Instagram is processing it...')
     for _ in range(60):
         s = requests.get(f'{g}/{cid}', params={'fields': 'status_code,status', 'access_token': tok}, timeout=60).json()
         code = s.get('status_code')

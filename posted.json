@@ -1,11 +1,11 @@
 {
- "posted": [
-  {
-   "id": "001-rain-riddle",
-   "date": "2026-12-17T21:09+00:00",
-   "youtube": "MD79ZVtYFRg",
-   "ig_attempts": 2,
-   "instagram_error": "instagram upload failed: HTTP 400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
-  }
- ]
+  "posted": [
+    {
+      "id": "001-rain-riddle",
+      "date": "2026-12-17T21:09+00:00",
+      "youtube": "MD79ZVtYFRg",
+      "ig_attempts": 1,
+      "instagram_error": "instagram upload failed: HTTP 400 {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}"
+    }
+  ]
 }
