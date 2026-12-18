@@ -61,7 +61,7 @@ def host_video(video, log=print):
     return url
 
 
-def upload(video, caption, version='v25.0', ai=True, log=print):
+def upload(video, caption, version='v25.0', ai=True, log=print, kind='REELS'):
     """Preferred: Instagram fetches the video from a link (works for any size). Fallback: direct upload."""
     try:
         url = host_video(video, log)
@@ -70,7 +70,7 @@ def upload(video, caption, version='v25.0', ai=True, log=print):
     last = None
     for attempt in range(3):
         try:
-            return _upload_once(video, caption, version, ai, log, url)
+            return _upload_once(video, caption, version, ai, log, url, kind)
         except RuntimeError as e:
             last = e
             if not any(k in str(e) for k in ('ProcessingFailedError', 'upload failed', 'processing failed', 'timed out')): raise
@@ -78,9 +78,10 @@ def upload(video, caption, version='v25.0', ai=True, log=print):
     raise last
 
 
-def _upload_once(video, caption, version='v25.0', ai=True, log=print, url=None):
+def _upload_once(video, caption, version='v25.0', ai=True, log=print, url=None, kind='REELS'):
     g, ig, tok = _account(version)
-    data = {'media_type': 'REELS', 'caption': caption[:2150], 'share_to_feed': 'true', 'access_token': tok}
+    data = {'media_type': kind, 'access_token': tok}
+    if kind == 'REELS': data.update({'caption': caption[:2150], 'share_to_feed': 'true'})
     data.update({'video_url': url} if url else {'upload_type': 'resumable'})
     if ai: data['is_ai_generated'] = 'true'
     r = requests.post(f'{g}/{ig}/media', data=data, timeout=60)
@@ -106,5 +107,5 @@ def _upload_once(video, caption, version='v25.0', ai=True, log=print, url=None):
     p = requests.post(f'{g}/{ig}/media_publish', data={'creation_id': cid, 'access_token': tok}, timeout=120)
     if p.status_code != 200: raise RuntimeError(f'instagram publish failed: HTTP {p.status_code} {p.text[:400]}')
     mid = p.json()['id']
-    log(f'  instagram: published media {mid}')
+    log(f'  instagram: published {kind.lower()} {mid}')
     return mid

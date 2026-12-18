@@ -148,6 +148,13 @@ def main():
             rec['instagram'] = instagram.upload(video, caption, CFG.get('instagram_api_version', 'v25.0'), CFG.get('ai_disclosure', True), log); ok = True
         except Exception as e:
             rec['instagram_error'] = str(e)[:300]; traceback.print_exc()
+    if rec.get('instagram') and not prev.get('instagram_story') and CFG.get('post_instagram_story', True):
+        try:  # a short teaser Story pointing to the new Reel; a failure here never blocks anything else
+            import story
+            teaser = story.make(video, video.replace('.mp4', '-story.mp4'), CFG.get('handle', '@stickwissee'))
+            rec['instagram_story'] = instagram.upload(teaser, '', CFG.get('instagram_api_version', 'v25.0'), CFG.get('ai_disclosure', True), log, kind='STORIES')
+        except Exception as e:
+            rec['instagram_story_error'] = str(e)[:300]; traceback.print_exc()
     else:
         log('   instagram: skipped (off in config or secrets not set)')
     if CFG.get('also_landscape') and CFG.get('post_youtube') and youtube.configured() and not prev.get('youtube_long'):
