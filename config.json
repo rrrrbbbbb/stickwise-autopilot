@@ -5,7 +5,7 @@
   "voice_speed": 0.92,
   "post_hour_utc": 16,
   "post_minute_utc": 30,
-  "paused": false,
+  "paused": true,
   "post_youtube": true,
   "post_instagram": true,
   "youtube_privacy": "public",
