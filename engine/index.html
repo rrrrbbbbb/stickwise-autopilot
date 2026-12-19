@@ -96,13 +96,21 @@
   #loading.gone { opacity:0; pointer-events:none; }
   @media (max-width:700px){ #beatLabel{display:none} #callout{right:12px; max-width:60vw} #chapter{left:16px; top:16px} }
 </style>
+<style>
+  #kcap { position:fixed; left:50%; top:66vh; z-index:5; pointer-events:none; transform:translate(-50%,-50%); white-space:nowrap;
+    font-family:'Inter', system-ui, sans-serif; font-weight:800; font-size:9.5vw; letter-spacing:-0.01em; text-transform:uppercase;
+    color:#fff; -webkit-text-stroke:0.55vw #000; paint-order:stroke fill; text-shadow:0 0.6vw 1.6vw rgba(0,0,0,.75); opacity:0; }
+  #kcap b { color:var(--gold); font-weight:800; }
+  body.v2 #subtitle, body.v2 #chapter { display:none !important; }
+  @media (min-aspect-ratio: 1/1) { #kcap { font-size:4.6vw; top:78vh; -webkit-text-stroke:0.28vw #000; } }
+</style>
 </head>
 <body>
 <div id="stage"></div>
 
 <div id="chapter"><div class="num"></div><div class="title"></div><div class="rule"></div><div class="stamp"></div></div>
 <div class="lb" id="lbT"></div><div class="lb" id="lbB"></div>
-<div id="subtitle"></div>
+<div id="subtitle"></div><div id="kcap"></div>
 <div id="hook"></div>
 <div id="flash"></div>
 <div id="callout"><div class="ct"></div><div class="cl"></div></div>
@@ -507,7 +515,9 @@ class StickmanRig {
     const skull = new THREE.Mesh(new THREE.IcosahedronGeometry(0.15, 2), this.bodyMat); skull.position.y = 0.16; skull.castShadow = true;
     const skullO = new THREE.Mesh(new THREE.IcosahedronGeometry(0.168, 2), this.outlineMat); skullO.position.y = 0.16;
     const eyeMat = new THREE.MeshBasicMaterial({ color: 0x1a1a1f });
-    for (const x of [-0.05, 0.05]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 6), eyeMat); e.position.set(x, 0.18, 0.138); e.scale.y = 1.5; this.head.add(e); }
+    const glintMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    for (const x of [-0.055, 0.055]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.034, 12, 10), eyeMat); e.position.set(x, 0.185, 0.128); e.scale.set(0.9, 1.35, 0.6); this.head.add(e);
+      const gl = new THREE.Mesh(new THREE.SphereGeometry(0.011, 8, 6), glintMat); gl.position.set(x + 0.012, 0.205, 0.15); this.head.add(gl); }
     this.head.add(skull, skullO);
     const arm = (side) => { const sh = new THREE.Group(); sh.position.set(side * 0.18, -0.03, 0); neck.add(sh);
       const up = limb(0.32, 0.042); sh.add(up.pivot); up.end.add(joint(0.045));
@@ -1297,6 +1307,21 @@ const TEMPLATES = {
 };
 
 const mdBold = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+/** Word-by-word caption chunks (1-3 words) timed across the spoken line in proportion to their length. */
+function kcapChunks(text, at, len) {
+  const words = []; let bold = false;
+  for (const raw of text.replace(/\*\*/g, ' ** ').split(/\s+/).filter(Boolean)) { if (raw === '**') { bold = !bold; continue; }
+    if (/^[.,!?;:]+$/.test(raw) && words.length) { words[words.length - 1].tail = (words[words.length - 1].tail || '') + raw; continue; } words.push({ w: raw, bold }); }
+  const chunks = []; let cur = [];
+  const flush = () => { if (cur.length) chunks.push(cur); cur = []; };
+  for (const wd of words) { const chars = cur.reduce((a, x) => a + x.w.length + 1, 0);
+    if (cur.length && chars + wd.w.length > 12) flush(); cur.push(wd);
+    if (wd.tail || /[.,!?;:\u2014]$/.test(wd.w) || cur.length >= 3) flush(); }
+  flush();
+  const weight = c => c.reduce((a, x) => a + x.w.length + 2, 0), total = chunks.reduce((a, c) => a + weight(c), 0) || 1;
+  let t = at; return chunks.map(c => { const d = len * weight(c) / total, o = { t, d,
+    html: c.map(x => { const w = x.w.replace(/[&<>]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch])); return (x.bold ? `<b>${w}</b>` : w) + (x.tail || ''); }).join(' '), n: c.reduce((a, x) => a + x.w.length + (x.tail || '').length + 1, -1) }; t += d; return o; });
+}
 function estimateDur(b) { const w = (b.vo || '').split(/\s+/).filter(Boolean).length; return Math.max(b.mode === 'COLD_OPEN' ? 2.2 : 5, w / 2.5 + 1.2); }
 
 /** Turn an episode file (words + presets) into engine beats (numbers). */
@@ -1307,6 +1332,7 @@ function resolveEpisode(ep) {
     b.dur = +b.dur || estimateDur(b);
     b.chapter = b.mode === 'COLD_OPEN' ? null : (b.chapter ?? null);
     b.subtitle = mdBold(b.subtitle || b.vo || '');
+    b.kcap = kcapChunks(src.subtitle || src.vo || '', +src.vo_at || 0.1, +src.vo_len || Math.max(0.8, b.dur - 0.4));
     // camera
     const cp = CAMERA_PRESETS[b.set] || CAMERA_PRESETS.void;
     let cam = typeof b.camera === 'string' ? cp[b.camera] : (b.camera && b.camera.from ? b.camera : null);
@@ -1510,6 +1536,11 @@ class TimelineDirector {
       he.style.transform = hk.stat ? `translateX(-50%) scale(${sc.toFixed(3)})` : `translate(-50%,-50%) scale(${sc.toFixed(3)})`; }
     else he.style.opacity = 0;
     this.ui.sub.style.visibility = (hk && !hk.stat && this.cam.camera.aspect < 1) ? 'hidden' : 'visible';
+    const kc = this.ui.kcap || (this.ui.kcap = document.getElementById('kcap'));
+    const ck = window.V2 && !(hk && !hk.stat) ? (b.kcap || []).find(c => localT >= c.t && localT < c.t + c.d + 0.05) : null;
+    if (ck) { if (kc.innerHTML !== ck.html) { kc.innerHTML = ck.html; kc.style.fontSize = this.cam.camera.aspect < 1 ? `${Math.min(11, 92 / Math.max(5, ck.n)).toFixed(2)}vw` : `${Math.min(4.8, 52 / Math.max(5, ck.n)).toFixed(2)}vw`; } const k = localT - ck.t;
+      kc.style.opacity = clamp(k / 0.05).toFixed(3); kc.style.transform = `translate(-50%,-50%) scale(${(1.18 - 0.18 * Ease.outCubic(clamp(k / 0.16))).toFixed(3)})`; }
+    else kc.style.opacity = 0;
     this.ui.flash.style.opacity = Math.min(0.95, (b.cutFlash ? clamp(1 - localT / 0.16) * 0.9 : 0) + flash * 0.22).toFixed(3);
     // camera (smooth 60fps; cubicInOut pan within same diorama, hard cut otherwise)
     let shot = this.cam.evaluate(b, localT, T, sm.pos, flash);
@@ -1556,7 +1587,7 @@ async function boot() {
   try { await Promise.race([Promise.all([document.fonts.load(CHALK_FONT(64)), document.fonts.load('600 20px Inter')]), new Promise(r => setTimeout(r, 2500))]); } catch (e) { /* fallback fonts */ }
   const params = new URLSearchParams(location.search);
   const EP = await (await fetch(params.get('ep') || 'episodes/001-rain-riddle.json', { cache: 'no-store' })).json();
-  BEATS = resolveEpisode(EP);
+  BEATS = resolveEpisode(EP); window.V2 = EP.format === 'v2'; if (window.V2) document.body.classList.add('v2');
   document.title = EP.title || document.title;
   const stage = document.getElementById('stage');
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });

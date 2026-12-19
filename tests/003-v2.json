@@ -1,0 +1,301 @@
+{
+ "id": "003-sky-colour",
+ "format": "v2",
+ "voice": "bm_george",
+ "speed": 1.08,
+ "music": "phonk",
+ "title": "Blue Noon, Red Sunset: the colour of the sky",
+ "yt_title": "Why is the sky blue but sunsets red? 🌅 #shorts",
+ "caption": "Same Sun, same air, two colours. 🌅 And on Mars it flips. Follow @stickwissee for one riddle a day.",
+ "tags": "#stickwise #science #physics #sky #sunset #light #didyouknow #shorts",
+ "sources": [
+  "Lord Rayleigh (1871), 'On the light from the sky, its polarization and colour', Philosophical Magazine",
+  "Rayleigh scattering ∝ 1/λ⁴",
+  "Relative air mass at the horizon ≈ 38 (Kasten & Young 1989)",
+  "NASA: blue sunsets photographed on Mars by the Curiosity rover (2015)"
+ ],
+ "beats": [
+  {
+   "set": "rooftop",
+   "sky": "day",
+   "camera": "wide",
+   "cutFlash": true,
+   "vo": "Sunlight is white. So why is the sky **blue**?",
+   "actor": {
+    "action": "stand"
+   }
+  },
+  {
+   "set": "rooftop",
+   "sky": "sunset",
+   "camera": "sky",
+   "cutFlash": true,
+   "vo": "And why does it turn **red** at sunset?",
+   "actor": {
+    "action": "stand"
+   }
+  },
+  {
+   "set": "rooftop",
+   "sky": "sunset",
+   "camera": {
+    "type": "MACRO_PROP",
+    "from": {
+     "p": [
+      0.7,
+      1.95,
+      4.6
+     ],
+     "t": [
+      0.2,
+      1.7,
+      0.9
+     ],
+     "fov": 34
+    },
+    "to": {
+     "p": [
+      0.55,
+      1.9,
+      3.9
+     ],
+     "t": [
+      0.2,
+      1.72,
+      0.9
+     ],
+     "fov": 32
+    }
+   },
+   "vo": "Same Sun. Same air.",
+   "actor": {
+    "action": "stand_front",
+    "poses": [
+     [
+      0,
+      "inspect_prop"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 0.3,
+      "type": "?"
+     }
+    ]
+   }
+  },
+  {
+   "set": "void",
+   "camera": "push",
+   "vo": "Air scatters short waves far more than long ones.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "point"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "formula",
+    "formula": "scattering ∝ 1 / λ⁴",
+    "lines": [
+     "λ = wavelength",
+     "blue 450 nm · red 700 nm",
+     "(700 ÷ 450)⁴ ≈ 5.9"
+    ],
+    "note": "blue scatters about 6× more than red"
+   }
+  },
+  {
+   "set": "void",
+   "camera": "push",
+   "cutFlash": true,
+   "vo": "Blue scatters about **six times** more than red.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "bars",
+    "title": "HOW MUCH EACH COLOUR SCATTERS",
+    "subtitle": "Rayleigh's law, relative to red",
+    "bars": [
+     {
+      "label": "red · 700 nm",
+      "value": 1,
+      "display": "1×",
+      "pose": "stand"
+     },
+     {
+      "label": "green · 530 nm",
+      "value": 3.0,
+      "display": "3×",
+      "pose": "walk"
+     },
+     {
+      "label": "blue · 450 nm",
+      "value": 5.9,
+      "display": "5.9×",
+      "pose": "run",
+      "gold": true
+     }
+    ],
+    "result": "a sky painted blue"
+   }
+  },
+  {
+   "set": "rooftop",
+   "sky": "day",
+   "camera": "wide",
+   "cutFlash": true,
+   "vo": "So blue bounces across the whole sky, and hits your eyes from every direction.",
+   "actor": {
+    "action": "walk_across"
+   }
+  },
+  {
+   "set": "rooftop",
+   "sky": "sunset",
+   "camera": "ots",
+   "cutFlash": true,
+   "vo": "At sunset, light crosses up to **38 times** more air.",
+   "actor": {
+    "action": "stand"
+   }
+  },
+  {
+   "set": "void",
+   "camera": "push",
+   "vo": "The blue gets scattered away before it reaches you.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "present_diagram"
+     ]
+    ]
+   },
+   "diagram": {
+    "template": "compare",
+    "title": "THE PATH THROUGH THE AIR",
+    "left": {
+     "label": "Sun overhead",
+     "value": "1×",
+     "pose": "stand"
+    },
+    "right": {
+     "label": "Sun on the horizon",
+     "value": "≈ 38×",
+     "note": "more air to cross",
+     "gold": true,
+     "pose": "walk"
+    },
+    "verdict": "blue scatters away · red survives"
+   }
+  },
+  {
+   "set": "rooftop",
+   "sky": "sunset",
+   "camera": "sky",
+   "cutFlash": true,
+   "vo": "Only **red and orange** survive.",
+   "actor": {
+    "action": "stand"
+   }
+  },
+  {
+   "set": "void",
+   "camera": "push",
+   "cutFlash": true,
+   "sting": true,
+   "vo": "But on **Mars**, the sunset is **blue**.",
+   "actor": {
+    "action": "stand",
+    "poses": [
+     [
+      0,
+      "idle"
+     ],
+     [
+      0.6,
+      "shock_recoil"
+     ]
+    ],
+    "fx": [
+     {
+      "t": 0.7,
+      "type": "!",
+      "gold": true
+     }
+    ]
+   },
+   "diagram": {
+    "template": "number",
+    "value": "MARS",
+    "caption": "butterscotch days · blue sunsets",
+    "icons": [
+     {
+      "pose": "stand",
+      "label": "EARTH: RED SUNSET"
+     },
+     {
+      "pose": "stand",
+      "label": "MARS: BLUE SUNSET",
+      "gold": true
+     }
+    ]
+   }
+  },
+  {
+   "set": "rooftop",
+   "sky": "night",
+   "camera": {
+    "type": "MACRO_PROP",
+    "from": {
+     "p": [
+      0.7,
+      1.95,
+      4.6
+     ],
+     "t": [
+      0.2,
+      1.7,
+      0.9
+     ],
+     "fov": 34
+    },
+    "to": {
+     "p": [
+      0.55,
+      1.9,
+      3.9
+     ],
+     "t": [
+      0.2,
+      1.72,
+      0.9
+     ],
+     "fov": 32
+    }
+   },
+   "vo": "Follow for one riddle a day.",
+   "actor": {
+    "action": "stand_front",
+    "poses": [
+     [
+      0,
+      "point"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -20,8 +20,11 @@ def time_beats(ep, clips):
     t = 0.0; offs = []
     for i, (b, c) in enumerate(zip(ep['beats'], clips)):
         cold = b.get('mode') == 'COLD_OPEN'; lead = 0.12 if cold else 0.3; tail = 0.35 if cold else 0.9
-        if i == len(ep['beats']) - 1: tail = 1.8
-        b['dur'] = round(max(b.get('min_dur', 0), MIN_DUR.get(b.get('mode'), 5.0), len(c) / voice.SR + lead + tail), 2)
+        floor = MIN_DUR.get(b.get('mode'), 5.0)
+        if ep.get('format') == 'v2': lead, tail, floor = 0.06, 0.14, 1.3   # fast cuts: the next shot starts as the line ends
+        if i == len(ep['beats']) - 1: tail = 1.1 if ep.get('format') == 'v2' else 1.8
+        b['vo_at'], b['vo_len'] = lead, round(len(c) / voice.SR, 3)
+        b['dur'] = round(max(b.get('min_dur', 0), floor, len(c) / voice.SR + lead + tail), 2)
         offs.append(t + lead); t += b['dur']
     return offs, t
 
