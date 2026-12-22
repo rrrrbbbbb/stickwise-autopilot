@@ -101,6 +101,11 @@
     font-family:'Inter', system-ui, sans-serif; font-weight:800; font-size:9.5vw; letter-spacing:-0.01em; text-transform:uppercase;
     color:#fff; -webkit-text-stroke:0.55vw #000; paint-order:stroke fill; text-shadow:0 0.6vw 1.6vw rgba(0,0,0,.75); opacity:0; }
   #kcap b { color:var(--gold); font-weight:800; }
+  #badge { position:fixed; left:50%; top:5.5vh; z-index:6; transform:translateX(-50%) rotate(-2deg); background:#fffdf6; color:#1d2a5c;
+    border:0.5vw solid #1d2a5c; border-radius:1.6vw; padding:0.6vh 3.6vw 0.8vh; text-align:center; box-shadow:0.8vw 0.8vw 0 rgba(0,0,0,.45); display:none; }
+  #badge .a { font-family:'Inter',sans-serif; font-weight:800; font-size:6.4vw; line-height:1.05; }
+  #badge .b { font-family:'Caveat',cursive; font-size:5vw; line-height:1; }
+  @media (min-aspect-ratio: 1/1) { #badge { top:3vh; } #badge .a { font-size:2.6vw; } #badge .b { font-size:2vw; } }
   body.v2 #subtitle, body.v2 #chapter { display:none !important; }
   @media (min-aspect-ratio: 1/1) { #kcap { font-size:4.6vw; top:78vh; -webkit-text-stroke:0.28vw #000; } }
 </style>
@@ -110,7 +115,7 @@
 
 <div id="chapter"><div class="num"></div><div class="title"></div><div class="rule"></div><div class="stamp"></div></div>
 <div class="lb" id="lbT"></div><div class="lb" id="lbB"></div>
-<div id="subtitle"></div><div id="kcap"></div>
+<div id="subtitle"></div><div id="kcap"></div><div id="badge"><div class="a"></div><div class="b"></div></div>
 <div id="hook"></div>
 <div id="flash"></div>
 <div id="callout"><div class="ct"></div><div class="cl"></div></div>
@@ -1347,6 +1352,7 @@ function resolveEpisode(ep) {
     else if (pre.path) { const t1 = a.t1 ?? Math.min(b.dur * 0.8, b.dur - 0.5);
       actor.path = { from: pre.path[0], to: pre.path[1], t0: a.t0 ?? 0.2, t1 }; actor.yaw = 'path'; }
     else { actor.pos = pre.pos; actor.yaw = (a.yaw_deg ?? pre.yaw ?? 0) * D2R; }
+    if (Array.isArray(a.jumps)) actor.jumps = a.jumps.map(Number);
     let poses = Array.isArray(a.poses) && a.poses.length ? a.poses.map(p => [+p[0] || 0, POSE_NAMES.includes(p[1]) ? p[1] : 'idle'])
       : [[0, pre.pose || 'idle']];
     if (!a.poses && !a.path && pre.path && pre.end) poses.push([actor.path.t1 + 0.05, pre.end]);
@@ -1468,7 +1474,8 @@ class TimelineDirector {
     if (a.path) { const { from, to, t0 = 0, t1 = b.dur } = a.path, e = clamp((lt - t0) / (t1 - t0));
       x = lerp(from[0], to[0], e); z = lerp(from[1], to[1], e); if (yaw === 'path') yaw = Math.atan2(to[0] - from[0], to[1] - from[1]); }
     else { x = a.pos[0]; z = a.pos[1]; }
-    return { pos: new THREE.Vector3(x, b.setObj.groundY, z).add(b.setObj.origin), yaw };
+    let y = 0; for (const j of (a.jumps || [])) { const u = (lt - j) / 0.62; if (u > 0 && u < 1) y += 0.6 * 4 * u * (1 - u); }
+    return { pos: new THREE.Vector3(x, b.setObj.groundY + y, z).add(b.setObj.origin), yaw };
   }
   enterBeat(i) {
     const b = BEATS[i], prev = BEATS[this.beatIndex]; this.beatIndex = i;
@@ -1537,6 +1544,7 @@ class TimelineDirector {
     else he.style.opacity = 0;
     this.ui.sub.style.visibility = (hk && !hk.stat && this.cam.camera.aspect < 1) ? 'hidden' : 'visible';
     const kc = this.ui.kcap || (this.ui.kcap = document.getElementById('kcap'));
+    const bdg = this.ui.badge || (this.ui.badge = document.getElementById('badge')); if (window.HAS_BADGE) bdg.style.visibility = b.set === 'void' ? 'hidden' : 'visible';
     const ck = window.V2 && !(hk && !hk.stat) ? (b.kcap || []).find(c => localT >= c.t && localT < c.t + c.d + 0.05) : null;
     if (ck) { if (kc.innerHTML !== ck.html) { kc.innerHTML = ck.html; kc.style.fontSize = this.cam.camera.aspect < 1 ? `${Math.min(11, 92 / Math.max(5, ck.n)).toFixed(2)}vw` : `${Math.min(4.8, 52 / Math.max(5, ck.n)).toFixed(2)}vw`; } const k = localT - ck.t;
       kc.style.opacity = clamp(k / 0.05).toFixed(3); kc.style.transform = `translate(-50%,-50%) scale(${(1.18 - 0.18 * Ease.outCubic(clamp(k / 0.16))).toFixed(3)})`; }
@@ -1588,6 +1596,7 @@ async function boot() {
   const params = new URLSearchParams(location.search);
   const EP = await (await fetch(params.get('ep') || 'episodes/001-rain-riddle.json', { cache: 'no-store' })).json();
   BEATS = resolveEpisode(EP); window.V2 = EP.format === 'v2'; if (window.V2) document.body.classList.add('v2');
+  if (EP.badge) { window.HAS_BADGE = true; const bd = document.getElementById('badge'); bd.style.display = 'block'; bd.querySelector('.a').textContent = EP.badge.title || ''; bd.querySelector('.b').textContent = EP.badge.sub || ''; }
   document.title = EP.title || document.title;
   const stage = document.getElementById('stage');
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
