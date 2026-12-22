@@ -1,0 +1,26 @@
+name: Voice sample
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: 'Text to speak'
+        default: 'क्या हो अगर पूरा इंडिया एक साथ जम्प करे? एक सौ छियालीस करोड़ लोग. तीन, दो, एक!'
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install -q edge-tts
+      - name: Make samples
+        run: |
+          mkdir -p /tmp/s && cd /tmp/s
+          for v in hi-IN-MadhurNeural hi-IN-SwaraNeural en-IN-PrabhatNeural en-IN-NeerjaNeural; do
+            edge-tts --voice $v --rate=+8% --text "${{ inputs.text }}" --write-media $v.mp3 || true
+          done
+          ls -la
+      - name: Put samples on the voice branch
+        run: |
+          cd /tmp/s && git init -q && git checkout -q -b voice && git add *.mp3
+          git -c user.name=autopilot -c user.email=autopilot@users.noreply.github.com commit -qm "voice samples"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voice
