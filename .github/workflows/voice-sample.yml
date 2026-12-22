@@ -2,25 +2,31 @@ name: Voice sample
 on:
   workflow_dispatch:
     inputs:
-      text:
-        description: 'Text to speak'
-        default: 'क्या हो अगर पूरा इंडिया एक साथ जम्प करे? एक सौ छियालीस करोड़ लोग. तीन, दो, एक!'
+      voice:
+        description: 'Microsoft voice'
+        default: 'hi-IN-MadhurNeural'
+      rate:
+        default: '+6%'
 permissions:
   contents: write
 jobs:
   sample:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: pip install -q edge-tts
-      - name: Make samples
+      - name: One mp3 per line of voice/lines.json
         run: |
-          mkdir -p /tmp/s && cd /tmp/s
-          for v in hi-IN-MadhurNeural hi-IN-SwaraNeural en-IN-PrabhatNeural en-IN-NeerjaNeural; do
-            edge-tts --voice $v --rate=+8% --text "${{ inputs.text }}" --write-media $v.mp3 || true
-          done
-          ls -la
-      - name: Put samples on the voice branch
+          mkdir -p /tmp/s
+          python3 - <<'PY'
+          import json, subprocess
+          for i, ln in enumerate(json.load(open('voice/lines.json'))):
+              subprocess.run(['edge-tts', '--voice', '${{ inputs.voice }}', '--rate=${{ inputs.rate }}', '--text', ln['hi'],
+                              '--write-media', f'/tmp/s/line{i:02d}.mp3'], check=True)
+          PY
+          ls -la /tmp/s
+      - name: Put them on the voice branch
         run: |
           cd /tmp/s && git init -q && git checkout -q -b voice && git add *.mp3
-          git -c user.name=autopilot -c user.email=autopilot@users.noreply.github.com commit -qm "voice samples"
+          git -c user.name=autopilot -c user.email=autopilot@users.noreply.github.com commit -qm "voice lines"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voice
