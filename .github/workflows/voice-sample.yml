@@ -7,6 +7,11 @@ on:
         default: 'hi-IN-MadhurNeural'
       rate:
         default: '+6%'
+      file:
+        description: 'Lines file in voice/'
+        default: 'lines.json'
+      branch:
+        default: 'voice'
 permissions:
   contents: write
 jobs:
@@ -20,13 +25,13 @@ jobs:
           mkdir -p /tmp/s
           python3 - <<'PY'
           import json, subprocess
-          for i, ln in enumerate(json.load(open('voice/lines.json'))):
+          for i, ln in enumerate(json.load(open('voice/${{ inputs.file }}'))):
               subprocess.run(['edge-tts', '--voice', '${{ inputs.voice }}', '--rate=${{ inputs.rate }}', '--text', ln['hi'],
                               '--write-media', f'/tmp/s/line{i:02d}.mp3'], check=True)
           PY
           ls -la /tmp/s
       - name: Put them on the voice branch
         run: |
-          cd /tmp/s && git init -q && git checkout -q -b voice && git add *.mp3
+          cd /tmp/s && git init -q && git checkout -q -b ${{ inputs.branch }} && git add *.mp3
           git -c user.name=autopilot -c user.email=autopilot@users.noreply.github.com commit -qm "voice lines"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voice
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ${{ inputs.branch }}
