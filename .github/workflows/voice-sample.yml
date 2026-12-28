@@ -26,7 +26,7 @@ jobs:
           python3 - <<'PY'
           import json, subprocess
           for i, ln in enumerate(json.load(open('voice/${{ inputs.file }}'))):
-              subprocess.run(['edge-tts', '--voice', '${{ inputs.voice }}', '--rate=${{ inputs.rate }}', '--text', ln['hi'],
+              subprocess.run(['edge-tts', '--voice', '${{ inputs.voice }}', '--rate=' + ln.get('rate', '${{ inputs.rate }}'), '--pitch=' + ln.get('pitch', '+0Hz'), '--volume=' + ln.get('volume', '+0%'), '--text', ln['hi'],
                               '--write-media', f'/tmp/s/line{i:02d}.mp3'], check=True)
           PY
           ls -la /tmp/s
